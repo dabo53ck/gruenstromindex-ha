@@ -1,0 +1,2158 @@
+{
+ "support": "If you have any question please contact dev@stromdao.com or visit https://premium.corrently.de/",
+ "info": "https://corrently.io/books/stromdao-gmbh/page/fair-use-policy",
+ "documentation": "https://corrently.io/books/grunstromindex",
+ "commercial": "https://corrently.energy/products/corrently-apis-rate-limit-erhohung",
+ "signee": "0xE7Fe0626D7B8e3F2e5ECD146F9b11daac1DBE447",
+ "forecast": [
+  {
+   "epochtime": 1795694400,
+   "eevalue": 54,
+   "ewind": 139,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 139,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1795694400000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795694400000,
+    "end": 1795698000000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795698000,
+   "eevalue": 54,
+   "ewind": 99,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 99,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1795698000000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795698000000,
+    "end": 1795701600000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795701600,
+   "eevalue": 54,
+   "ewind": 87,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 87,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1795701600000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795701600000,
+    "end": 1795705200000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795705200,
+   "eevalue": 54,
+   "ewind": 79,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 79,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1795705200000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795705200000,
+    "end": 1795708800000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795708800,
+   "eevalue": 54,
+   "ewind": 79,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 79,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1795708800000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795708800000,
+    "end": 1795712400000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795712400,
+   "eevalue": 38,
+   "ewind": 84,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 84,
+   "sci": 25,
+   "gsi": 36.1,
+   "timeStamp": 1795712400000,
+   "energyprice": "-0.0190000",
+   "co2_avg": 303,
+   "co2_g_standard": 224,
+   "co2_g_oekostrom": 43,
+   "timeframe": {
+    "start": 1795712400000,
+    "end": 1795716000000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795716000,
+   "eevalue": 42,
+   "ewind": 88,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 88,
+   "sci": 25,
+   "gsi": 39.9,
+   "timeStamp": 1795716000000,
+   "energyprice": "-0.0210000",
+   "co2_avg": 303,
+   "co2_g_standard": 212,
+   "co2_g_oekostrom": 41,
+   "timeframe": {
+    "start": 1795716000000,
+    "end": 1795719600000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795719600,
+   "eevalue": 44,
+   "ewind": 90,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 90,
+   "sci": 25,
+   "gsi": 41.8,
+   "timeStamp": 1795719600000,
+   "energyprice": "-0.0220000",
+   "co2_avg": 303,
+   "co2_g_standard": 207,
+   "co2_g_oekostrom": 40,
+   "timeframe": {
+    "start": 1795719600000,
+    "end": 1795723200000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795723200,
+   "eevalue": 47,
+   "ewind": 93,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 93,
+   "sci": 25,
+   "gsi": 44.65,
+   "timeStamp": 1795723200000,
+   "energyprice": "-0.0235000",
+   "co2_avg": 303,
+   "co2_g_standard": 198,
+   "co2_g_oekostrom": 38,
+   "timeframe": {
+    "start": 1795723200000,
+    "end": 1795726800000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795726800,
+   "eevalue": 54,
+   "ewind": 100,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 100,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795726800000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795726800000,
+    "end": 1795730400000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795730400,
+   "eevalue": 54,
+   "ewind": 111,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 111,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795730400000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795730400000,
+    "end": 1795734000000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795734000,
+   "eevalue": 54,
+   "ewind": 124,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 124,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795734000000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795734000000,
+    "end": 1795737600000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795737600,
+   "eevalue": 54,
+   "ewind": 133,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 133,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795737600000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795737600000,
+    "end": 1795741200000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795741200,
+   "eevalue": 54,
+   "ewind": 137,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 137,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795741200000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795741200000,
+    "end": 1795744800000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795744800,
+   "eevalue": 54,
+   "ewind": 138,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 138,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795744800000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795744800000,
+    "end": 1795748400000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795748400,
+   "eevalue": 54,
+   "ewind": 139,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 139,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795748400000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795748400000,
+    "end": 1795752000000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795752000,
+   "eevalue": 54,
+   "ewind": 141,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 141,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795752000000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795752000000,
+    "end": 1795755600000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795755600,
+   "eevalue": 54,
+   "ewind": 143,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 143,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795755600000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795755600000,
+    "end": 1795759200000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795759200,
+   "eevalue": 54,
+   "ewind": 142,
+   "esolar": 31,
+   "ensolar": 31,
+   "enwind": 142,
+   "sci": 41,
+   "gsi": 51.3,
+   "timeStamp": 1795759200000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795759200000,
+    "end": 1795762800000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795762800,
+   "eevalue": 54,
+   "ewind": 142,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 142,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1795762800000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795762800000,
+    "end": 1795766400000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795766400,
+   "eevalue": 54,
+   "ewind": 153,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 153,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1795766400000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795766400000,
+    "end": 1795770000000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795770000,
+   "eevalue": 54,
+   "ewind": 160,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 160,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1795770000000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795770000000,
+    "end": 1795773600000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795773600,
+   "eevalue": 54,
+   "ewind": 149,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 149,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1795773600000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795773600000,
+    "end": 1795777200000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795777200,
+   "eevalue": 54,
+   "ewind": 130,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 130,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1795777200000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795777200000,
+    "end": 1795780800000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795780800,
+   "eevalue": 54,
+   "ewind": 106,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 106,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1795780800000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795780800000,
+    "end": 1795784400000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795784400,
+   "eevalue": 54,
+   "ewind": 75,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 75,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1795784400000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795784400000,
+    "end": 1795788000000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795788000,
+   "eevalue": 54,
+   "ewind": 50,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 50,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1795788000000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795788000000,
+    "end": 1795791600000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795791600,
+   "eevalue": 54,
+   "ewind": 39,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 39,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1795791600000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795791600000,
+    "end": 1795795200000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795795200,
+   "eevalue": 54,
+   "ewind": 35,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 35,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1795795200000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795795200000,
+    "end": 1795798800000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795798800,
+   "eevalue": 34,
+   "ewind": 34,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 34,
+   "sci": 25,
+   "gsi": 32.3,
+   "timeStamp": 1795798800000,
+   "energyprice": "-0.0170000",
+   "co2_avg": 303,
+   "co2_g_standard": 235,
+   "co2_g_oekostrom": 46,
+   "timeframe": {
+    "start": 1795798800000,
+    "end": 1795802400000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795802400,
+   "eevalue": 39,
+   "ewind": 39,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 39,
+   "sci": 25,
+   "gsi": 37.05,
+   "timeStamp": 1795802400000,
+   "energyprice": "-0.0195000",
+   "co2_avg": 303,
+   "co2_g_standard": 221,
+   "co2_g_oekostrom": 43,
+   "timeframe": {
+    "start": 1795802400000,
+    "end": 1795806000000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795806000,
+   "eevalue": 19,
+   "ewind": 65,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 65,
+   "sci": 25,
+   "gsi": 18.05,
+   "timeStamp": 1795806000000,
+   "energyprice": "-0.0095000",
+   "co2_avg": 303,
+   "co2_g_standard": 279,
+   "co2_g_oekostrom": 54,
+   "timeframe": {
+    "start": 1795806000000,
+    "end": 1795809600000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795809600,
+   "eevalue": 54,
+   "ewind": 107,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 107,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795809600000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795809600000,
+    "end": 1795813200000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795813200,
+   "eevalue": 54,
+   "ewind": 136,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 136,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795813200000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795813200000,
+    "end": 1795816800000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795816800,
+   "eevalue": 54,
+   "ewind": 144,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 144,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795816800000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795816800000,
+    "end": 1795820400000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795820400,
+   "eevalue": 54,
+   "ewind": 144,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 144,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795820400000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795820400000,
+    "end": 1795824000000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795824000,
+   "eevalue": 54,
+   "ewind": 144,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 144,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795824000000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795824000000,
+    "end": 1795827600000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795827600,
+   "eevalue": 54,
+   "ewind": 142,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 142,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795827600000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795827600000,
+    "end": 1795831200000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795831200,
+   "eevalue": 54,
+   "ewind": 140,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 140,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795831200000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795831200000,
+    "end": 1795834800000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795834800,
+   "eevalue": 54,
+   "ewind": 136,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 136,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795834800000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795834800000,
+    "end": 1795838400000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795838400,
+   "eevalue": 54,
+   "ewind": 129,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 129,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795838400000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795838400000,
+    "end": 1795842000000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795842000,
+   "eevalue": 54,
+   "ewind": 125,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 125,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795842000000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795842000000,
+    "end": 1795845600000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795845600,
+   "eevalue": 54,
+   "ewind": 123,
+   "esolar": 29,
+   "ensolar": 29,
+   "enwind": 123,
+   "sci": 40,
+   "gsi": 51.3,
+   "timeStamp": 1795845600000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795845600000,
+    "end": 1795849200000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795849200,
+   "eevalue": 54,
+   "ewind": 129,
+   "esolar": 121,
+   "ensolar": 121,
+   "enwind": 129,
+   "sci": 86,
+   "gsi": 51.3,
+   "timeStamp": 1795849200000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795849200000,
+    "end": 1795852800000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795852800,
+   "eevalue": 54,
+   "ewind": 146,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 146,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1795852800000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795852800000,
+    "end": 1795856400000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795856400,
+   "eevalue": 54,
+   "ewind": 157,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 157,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1795856400000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795856400000,
+    "end": 1795860000000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795860000,
+   "eevalue": 54,
+   "ewind": 156,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 156,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1795860000000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795860000000,
+    "end": 1795863600000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795863600,
+   "eevalue": 54,
+   "ewind": 154,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 154,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1795863600000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795863600000,
+    "end": 1795867200000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795867200,
+   "eevalue": 54,
+   "ewind": 152,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 152,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1795867200000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795867200000,
+    "end": 1795870800000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795870800,
+   "eevalue": 54,
+   "ewind": 151,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 151,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1795870800000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795870800000,
+    "end": 1795874400000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795874400,
+   "eevalue": 54,
+   "ewind": 153,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 153,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1795874400000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795874400000,
+    "end": 1795878000000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795878000,
+   "eevalue": 54,
+   "ewind": 152,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 152,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1795878000000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795878000000,
+    "end": 1795881600000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795881600,
+   "eevalue": 54,
+   "ewind": 142,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 142,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1795881600000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795881600000,
+    "end": 1795885200000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795885200,
+   "eevalue": 54,
+   "ewind": 137,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 137,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795885200000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795885200000,
+    "end": 1795888800000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795888800,
+   "eevalue": 54,
+   "ewind": 139,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 139,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795888800000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795888800000,
+    "end": 1795892400000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795892400,
+   "eevalue": 54,
+   "ewind": 146,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 146,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795892400000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795892400000,
+    "end": 1795896000000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795896000,
+   "eevalue": 54,
+   "ewind": 153,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 153,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795896000000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795896000000,
+    "end": 1795899600000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795899600,
+   "eevalue": 54,
+   "ewind": 156,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 156,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795899600000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795899600000,
+    "end": 1795903200000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795903200,
+   "eevalue": 54,
+   "ewind": 154,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 154,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795903200000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795903200000,
+    "end": 1795906800000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795906800,
+   "eevalue": 54,
+   "ewind": 150,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 150,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795906800000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795906800000,
+    "end": 1795910400000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795910400,
+   "eevalue": 54,
+   "ewind": 147,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 147,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795910400000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795910400000,
+    "end": 1795914000000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795914000,
+   "eevalue": 54,
+   "ewind": 143,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 143,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795914000000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795914000000,
+    "end": 1795917600000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795917600,
+   "eevalue": 54,
+   "ewind": 138,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 138,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795917600000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795917600000,
+    "end": 1795921200000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795921200,
+   "eevalue": 54,
+   "ewind": 136,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 136,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795921200000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795921200000,
+    "end": 1795924800000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795924800,
+   "eevalue": 54,
+   "ewind": 136,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 136,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795924800000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795924800000,
+    "end": 1795928400000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795928400,
+   "eevalue": 54,
+   "ewind": 137,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 137,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795928400000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795928400000,
+    "end": 1795932000000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795932000,
+   "eevalue": 54,
+   "ewind": 134,
+   "esolar": 29,
+   "ensolar": 29,
+   "enwind": 134,
+   "sci": 40,
+   "gsi": 51.3,
+   "timeStamp": 1795932000000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795932000000,
+    "end": 1795935600000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795935600,
+   "eevalue": 54,
+   "ewind": 139,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 139,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1795935600000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795935600000,
+    "end": 1795939200000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795939200,
+   "eevalue": 54,
+   "ewind": 160,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 160,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1795939200000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795939200000,
+    "end": 1795942800000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795942800,
+   "eevalue": 54,
+   "ewind": 172,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 172,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1795942800000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795942800000,
+    "end": 1795946400000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795946400,
+   "eevalue": 54,
+   "ewind": 173,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 173,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1795946400000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795946400000,
+    "end": 1795950000000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795950000,
+   "eevalue": 54,
+   "ewind": 173,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 173,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1795950000000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795950000000,
+    "end": 1795953600000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795953600,
+   "eevalue": 54,
+   "ewind": 172,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 172,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1795953600000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795953600000,
+    "end": 1795957200000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795957200,
+   "eevalue": 54,
+   "ewind": 170,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 170,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1795957200000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795957200000,
+    "end": 1795960800000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795960800,
+   "eevalue": 54,
+   "ewind": 168,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 168,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1795960800000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795960800000,
+    "end": 1795964400000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795964400,
+   "eevalue": 54,
+   "ewind": 168,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 168,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1795964400000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795964400000,
+    "end": 1795968000000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795968000,
+   "eevalue": 54,
+   "ewind": 165,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 165,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1795968000000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795968000000,
+    "end": 1795971600000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795971600,
+   "eevalue": 54,
+   "ewind": 165,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 165,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795971600000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795971600000,
+    "end": 1795975200000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795975200,
+   "eevalue": 54,
+   "ewind": 169,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 169,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795975200000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795975200000,
+    "end": 1795978800000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795978800,
+   "eevalue": 54,
+   "ewind": 177,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 177,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795978800000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795978800000,
+    "end": 1795982400000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795982400,
+   "eevalue": 54,
+   "ewind": 183,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 183,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795982400000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795982400000,
+    "end": 1795986000000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795986000,
+   "eevalue": 54,
+   "ewind": 187,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 187,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795986000000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795986000000,
+    "end": 1795989600000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795989600,
+   "eevalue": 54,
+   "ewind": 189,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 189,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795989600000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795989600000,
+    "end": 1795993200000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795993200,
+   "eevalue": 54,
+   "ewind": 193,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 193,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795993200000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795993200000,
+    "end": 1795996800000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1795996800,
+   "eevalue": 54,
+   "ewind": 191,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 191,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1795996800000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1795996800000,
+    "end": 1796000400000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1796000400,
+   "eevalue": 54,
+   "ewind": 179,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 179,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1796000400000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1796000400000,
+    "end": 1796004000000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1796004000,
+   "eevalue": 54,
+   "ewind": 170,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 170,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1796004000000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1796004000000,
+    "end": 1796007600000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1796007600,
+   "eevalue": 54,
+   "ewind": 168,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 168,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1796007600000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1796007600000,
+    "end": 1796011200000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1796011200,
+   "eevalue": 54,
+   "ewind": 168,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 168,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1796011200000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1796011200000,
+    "end": 1796014800000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1796014800,
+   "eevalue": 54,
+   "ewind": 166,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 166,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1796014800000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1796014800000,
+    "end": 1796018400000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1796018400,
+   "eevalue": 54,
+   "ewind": 166,
+   "esolar": 29,
+   "ensolar": 29,
+   "enwind": 166,
+   "sci": 40,
+   "gsi": 51.3,
+   "timeStamp": 1796018400000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1796018400000,
+    "end": 1796022000000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1796022000,
+   "eevalue": 54,
+   "ewind": 188,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 188,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1796022000000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1796022000000,
+    "end": 1796025600000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1796025600,
+   "eevalue": 54,
+   "ewind": 219,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 219,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1796025600000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1796025600000,
+    "end": 1796029200000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1796029200,
+   "eevalue": 54,
+   "ewind": 229,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 229,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1796029200000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1796029200000,
+    "end": 1796032800000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1796032800,
+   "eevalue": 54,
+   "ewind": 217,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 217,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1796032800000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1796032800000,
+    "end": 1796036400000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1796036400,
+   "eevalue": 54,
+   "ewind": 199,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 199,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1796036400000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1796036400000,
+    "end": 1796040000000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1796040000,
+   "eevalue": 54,
+   "ewind": 183,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 183,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1796040000000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1796040000000,
+    "end": 1796043600000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1796043600,
+   "eevalue": 54,
+   "ewind": 168,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 168,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1796043600000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1796043600000,
+    "end": 1796047200000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1796047200,
+   "eevalue": 54,
+   "ewind": 153,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 153,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1796047200000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1796047200000,
+    "end": 1796050800000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1796050800,
+   "eevalue": 54,
+   "ewind": 143,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 143,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1796050800000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1796050800000,
+    "end": 1796054400000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1796054400,
+   "eevalue": 54,
+   "ewind": 142,
+   "esolar": 127,
+   "ensolar": 127,
+   "enwind": 142,
+   "sci": 89,
+   "gsi": 51.3,
+   "timeStamp": 1796054400000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1796054400000,
+    "end": 1796058000000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1796058000,
+   "eevalue": 54,
+   "ewind": 151,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 151,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1796058000000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1796058000000,
+    "end": 1796061600000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1796061600,
+   "eevalue": 54,
+   "ewind": 162,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 162,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1796061600000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1796061600000,
+    "end": 1796065200000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1796065200,
+   "eevalue": 54,
+   "ewind": 173,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 173,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1796065200000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1796065200000,
+    "end": 1796068800000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1796068800,
+   "eevalue": 54,
+   "ewind": 185,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 185,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1796068800000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1796068800000,
+    "end": 1796072400000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1796072400,
+   "eevalue": 54,
+   "ewind": 189,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 189,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1796072400000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1796072400000,
+    "end": 1796076000000
+   },
+   "zip": "10117"
+  },
+  {
+   "epochtime": 1796076000,
+   "eevalue": 54,
+   "ewind": 186,
+   "esolar": 0,
+   "ensolar": 0,
+   "enwind": 186,
+   "sci": 25,
+   "gsi": 51.3,
+   "timeStamp": 1796076000000,
+   "energyprice": "-0.0270000",
+   "co2_avg": 303,
+   "co2_g_standard": 178,
+   "co2_g_oekostrom": 34,
+   "timeframe": {
+    "start": 1796076000000,
+    "end": 1796079600000
+   },
+   "zip": "10117"
+  }
+ ],
+ "location": {
+  "zip": "10117",
+  "city": "Berlin"
+ },
+ "provisioning": {
+  "source": "TokenVerification",
+  "license": "CC BY-NC-SA 4.0 ( https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en )",
+  "tier": "authenticated"
+ }
+}

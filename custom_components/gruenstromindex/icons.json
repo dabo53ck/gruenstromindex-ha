@@ -1,0 +1,37 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "green_now": {
+        "default": "mdi:leaf-off",
+        "state": {
+          "on": "mdi:leaf"
+        }
+      }
+    },
+    "number": {
+      "threshold": {
+        "default": "mdi:tune-vertical"
+      }
+    },
+    "sensor": {
+      "index": {
+        "default": "mdi:leaf"
+      },
+      "co2_green": {
+        "default": "mdi:molecule-co2"
+      },
+      "co2_standard": {
+        "default": "mdi:molecule-co2"
+      },
+      "solar_subindex": {
+        "default": "mdi:solar-power"
+      },
+      "greenest_hour_today": {
+        "default": "mdi:clock-check-outline"
+      },
+      "greenest_hour_24h": {
+        "default": "mdi:clock-check-outline"
+      }
+    }
+  }
+}

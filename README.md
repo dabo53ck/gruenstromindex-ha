@@ -1,0 +1,215 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="custom_components/gruenstromindex/brand/dark_logo.png">
+    <img src="custom_components/gruenstromindex/brand/logo.png" alt="GrünstromIndex-HA" height="96">
+  </picture>
+</p>
+
+# GrünstromIndex-HA
+
+[![Release](https://img.shields.io/github/v/release/dabo53ck/gruenstromindex-ha?include_prereleases&label=release)](https://github.com/dabo53ck/gruenstromindex-ha/releases)
+[![HACS](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories/)
+[![Validate](https://github.com/dabo53ck/gruenstromindex-ha/actions/workflows/validate.yml/badge.svg)](https://github.com/dabo53ck/gruenstromindex-ha/actions/workflows/validate.yml)
+[![Tests](https://github.com/dabo53ck/gruenstromindex-ha/actions/workflows/tests.yml/badge.svg)](https://github.com/dabo53ck/gruenstromindex-ha/actions/workflows/tests.yml)
+
+An unofficial Home Assistant integration for the
+[GrünstromIndex](https://corrently.io/books/grunstromindex) (green power index)
+by STROMDAO GmbH: how much of the power near a German zip code comes from
+local renewables, hour by hour, with a forecast for the next four to five
+days. Use it to see when power is green, and to move flexible consumption
+(dishwasher, washing machine, car charging) into the greenest hours.
+
+This project is not affiliated with or endorsed by STROMDAO GmbH.
+*Kurzfassung auf Deutsch: [unten](#kurzfassung-auf-deutsch).*
+
+## Requirements
+
+- Home Assistant 2026.3.0 or newer
+- A German zip code (Postleitzahl)
+- Internet access from Home Assistant to `api.corrently.io`
+
+No account is needed: the integration fetches a free API token by itself.
+
+## Installation
+
+The integration is not in the HACS default store yet. Add it as a custom
+repository:
+
+1. In HACS, open the three-dot menu, then **Custom repositories**.
+2. Enter `https://github.com/dabo53ck/gruenstromindex-ha`, type
+   **Integration**, and click **Add**.
+3. Search for **GrünstromIndex** in HACS, install it, then restart
+   Home Assistant.
+
+Manual installation: copy `custom_components/gruenstromindex` into the
+`custom_components` folder of your Home Assistant configuration and restart.
+
+## Setup
+
+**Settings → Devices & services → Add integration → GrünstromIndex**, then
+enter a five-digit German zip code. The integration fetches the forecast once
+to check it and names the entry after the city, for example *Berlin (10117)*.
+Each zip code is its own entry; add more for other places.
+
+**Own API token (optional):** leave the field empty. Only if you have a token
+from [console.corrently.io](https://console.corrently.io/), for example one
+with a higher rate limit, enter it here, or later under **Configure**. Clear
+the field to go back to the free token.
+
+## Entities
+
+Each zip code gets one service device, *GrünstromIndex &lt;city&gt;*, with
+these entities:
+
+| Entity | Type | What it shows |
+| --- | --- | --- |
+| **Index** | sensor | GrünstromIndex of the current hour, 0–100. Higher means more local renewable power. Has the forecast as an attribute, see below. |
+| **CO₂ green power** | sensor | Grams CO₂ per kWh for green power in the current hour (`gCO2eq/kWh`). |
+| **CO₂ standard mix** | sensor | Grams CO₂ per kWh for the standard power mix. The API leaves this value out at times; the sensor is *unknown* then. |
+| **Solar sub-index** | sensor | Sub-index for solar power alone, 0–100. |
+| **Greenest hour today** | sensor (timestamp) | Start of the coming hour with the highest index until midnight. *Unknown* in the last hour of the day. Attributes: `gsi`, `end`. |
+| **Greenest hour next 24 h** | sensor (timestamp) | The same for the next 24 full hours. |
+| **Green now** | binary sensor | On while the index of the current hour is at least the threshold. Attributes: `gsi`, `threshold`. |
+| **Green threshold** | number (setting) | Threshold for *Green now*, 0–100, default 50. Kept across restarts. |
+
+The greenest-hour sensors only count hours that have not started yet, so
+their time always lies ahead. Once the greenest hour starts, they move on to
+the next one; whether the current hour is green is what **Index** and
+**Green now** show. Of several hours with the same index, the earliest
+counts as the greenest.
+
+### Forecast attribute
+
+The **Index** sensor has an attribute `forecast`: a list with one item per
+hour, from the current hour to the end of the forecast.
+
+```yaml
+forecast:
+  - start: "2026-11-26T13:00:00+00:00"
+    end: "2026-11-26T14:00:00+00:00"
+    gsi: 51.3
+    co2_green: 34
+    co2_standard: 178
+  - ...
+```
+
+It is not stored in the recorder database. Two more attributes, `ewind` and
+`esolar`, pass on raw values of the API for the current hour. STROMDAO does
+not document them; they are **not** percentages of the power mix.
+
+### When values change
+
+The forecast is fetched once per hour, as STROMDAO's fair use policy asks.
+On the full hour the entities switch to the next hour of the stored forecast,
+without a new request. They switch one second past the hour, so that a time
+trigger on a greenest-hour sensor fires before the sensor moves on.
+
+If a fetch fails, the entities keep showing the last forecast as long as it
+covers the current hour, and become unavailable only after that. At times the
+API sends a forecast that only starts with the next hour; the current hour
+then comes from the previous forecast. The last forecast is kept in Home
+Assistant's `.storage` folder, so both also work right after a restart.
+
+## Examples
+
+The entity IDs below are those of an English installation for Berlin; yours
+follow your city and language. Look them up under
+**Settings → Devices & services → GrünstromIndex**.
+
+Start the dishwasher when the power gets green:
+
+```yaml
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.grunstromindex_berlin_green_now
+    to: "on"
+conditions:
+  - condition: state
+    entity_id: input_boolean.dishwasher_ready
+    state: "on"
+actions:
+  - action: switch.turn_on
+    target:
+      entity_id: switch.dishwasher
+```
+
+Start at the greenest hour of the next 24 hours (the time trigger fires at
+the start of that hour and follows the sensor when the forecast changes):
+
+```yaml
+triggers:
+  - trigger: time
+    at: sensor.grunstromindex_berlin_greenest_hour_next_24_h
+```
+
+Average index of the next three hours, as a template:
+
+```jinja
+{% set hours = state_attr('sensor.grunstromindex_berlin_index', 'forecast')[:3] %}
+{{ (hours | map(attribute='gsi') | sum / hours | count) | round(1) }}
+```
+
+## Energy dashboard
+
+The CO₂ card of the Home Assistant energy dashboard only works with the
+[Electricity Maps](https://www.home-assistant.io/integrations/co2signal/)
+integration. This integration does not pretend to be it, so its CO₂ sensors
+do not show up there. Use them in your own cards and automations.
+
+## Data, license and fair use
+
+- **Data:** GrünstromIndex by [STROMDAO GmbH](https://corrently.io/), licensed
+  [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+  Non-commercial use only. Every entity carries this attribution.
+- **Fair use:** one request per hour and zip code, as asked in STROMDAO's
+  [fair use policy](https://corrently.io/books/stromdao-gmbh/page/fair-use-policy).
+- **Token:** use without a token is marked as deprecated by the API. The
+  integration therefore fetches a free token (no account, valid for seven
+  days) and renews it a day before it expires. The token is sent as a query
+  parameter, because the API ignores it in a header. The free token is kept
+  in memory only; no token is ever written to the log or to `.storage`.
+- **Stored data:** the last forecast (zip code, city and the hourly values)
+  is kept in `.storage/gruenstromindex.<entry id>` and deleted with the
+  entry.
+- **Code:** MIT license, see [LICENSE](LICENSE).
+
+## Troubleshooting
+
+- **"The API has no forecast for this zip code":** the zip code is unknown to
+  the API. Only German zip codes work.
+- **Entities unavailable:** the API could not be reached for longer than the
+  stored forecast lasts. Check the log for `gruenstromindex`.
+- **Entities unavailable right after setting up, until the full hour:** the
+  API sent a forecast that starts with the next hour, and a new entry has no
+  previous forecast to fill in. The values come back on the full hour; a
+  debug log line says so ("no data for the current hour").
+- **Log warning about the token:** the API did not accept your own token and
+  answered anonymously. Check it, or clear it under **Configure**.
+- **Diagnostics:** three-dot menu of the entry, **Download diagnostics**. Zip
+  code, city and tokens are removed. Log lines name the entry by its ID, not
+  by the zip code, so a log can be shared as it is.
+
+## Removal
+
+**Settings → Devices & services → GrünstromIndex**, three-dot menu of the
+entry, **Delete**. This also deletes its stored forecast. Then uninstall it
+in HACS, or delete the folder `custom_components/gruenstromindex`.
+
+## Kurzfassung auf Deutsch
+
+Inoffizielle Integration für den
+[GrünstromIndex](https://corrently.io/books/grunstromindex) von STROMDAO: Anteil
+lokaler erneuerbarer Energie an einer deutschen Postleitzahl, stündlich, mit
+Prognose für die nächsten vier bis fünf Tage.
+
+- **Einrichtung:** nur die Postleitzahl. Ein kostenloser API-Token wird
+  automatisch geholt; ein eigener Token ist optional.
+- **Entitäten:** Index, CO₂ Ökostrom, CO₂ Standardmix, Solar-Teilindex,
+  grünste Stunde heute und in den nächsten 24 h (nur kommende Stunden, der
+  Wert liegt immer in der Zukunft), Binärsensor „Gerade grün“ mit
+  einstellbarem Schwellwert (Standard 50). Die Stundenprognose steht im
+  Attribut `forecast` des Index-Sensors.
+- **Abruf:** einmal pro Stunde (Fair Use). Zur vollen Stunde wechseln die Werte
+  ohne neuen Abruf auf die nächste Prognosestunde.
+- **Daten:** STROMDAO GmbH, Lizenz CC BY-NC-SA 4.0, nur nichtkommerzielle
+  Nutzung. Kein offizielles Projekt von STROMDAO.

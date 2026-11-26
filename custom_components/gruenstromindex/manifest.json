@@ -1,0 +1,15 @@
+{
+  "domain": "gruenstromindex",
+  "name": "GrünstromIndex",
+  "categories": ["energy"],
+  "codeowners": ["@dabo53ck"],
+  "config_flow": true,
+  "connectivity": ["cloud"],
+  "documentation": "https://github.com/dabo53ck/gruenstromindex-ha",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/dabo53ck/gruenstromindex-ha/issues",
+  "loggers": ["custom_components.gruenstromindex"],
+  "requirements": [],
+  "version": "0.1.0"
+}

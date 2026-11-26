@@ -1,0 +1,6 @@
+# Local dev only; CI installs its own pins.
+homeassistant
+pytest-homeassistant-custom-component
+pytest-cov>=7.1.0
+ruff
+mypy

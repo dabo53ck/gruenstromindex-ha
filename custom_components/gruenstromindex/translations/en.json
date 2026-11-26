@@ -1,0 +1,95 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "GrünstromIndex",
+        "description": "Forecast of local green power for a German zip code, by STROMDAO (corrently.io). The data is licensed CC BY-NC-SA 4.0: non-commercial use only.",
+        "data": {
+          "zip_code": "Zip code",
+          "token": "Own API token (optional)"
+        },
+        "data_description": {
+          "zip_code": "Five-digit German zip code (Postleitzahl).",
+          "token": "Leave empty: the integration then fetches a free token by itself. Only needed for a token from console.corrently.io, for example with a higher rate limit."
+        }
+      }
+    },
+    "error": {
+      "invalid_zip_format": "Enter a five-digit German zip code.",
+      "invalid_zip": "The API has no forecast for this zip code.",
+      "invalid_token": "The API did not accept this token.",
+      "cannot_connect": "Could not reach the GrünstromIndex API. Try again later.",
+      "unknown": "Unexpected answer from the API, see the log."
+    },
+    "abort": {
+      "already_configured": "This zip code is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "API token",
+        "data": {
+          "token": "Own API token (optional)"
+        },
+        "data_description": {
+          "token": "Leave empty to use a free token that the integration fetches by itself."
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "The API did not accept this token.",
+      "cannot_connect": "Could not reach the GrünstromIndex API. Try again later.",
+      "unknown": "Unexpected answer from the API, see the log."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "green_now": {
+        "name": "Green now",
+        "state_attributes": {
+          "gsi": { "name": "Index" },
+          "threshold": { "name": "Threshold" }
+        }
+      }
+    },
+    "number": {
+      "threshold": {
+        "name": "Green threshold"
+      }
+    },
+    "sensor": {
+      "index": {
+        "name": "Index",
+        "state_attributes": {
+          "forecast": { "name": "Forecast" },
+          "ewind": { "name": "Wind (raw API value)" },
+          "esolar": { "name": "Solar (raw API value)" }
+        }
+      },
+      "co2_green": {
+        "name": "CO₂ green power"
+      },
+      "co2_standard": {
+        "name": "CO₂ standard mix"
+      },
+      "solar_subindex": {
+        "name": "Solar sub-index"
+      },
+      "greenest_hour_today": {
+        "name": "Greenest hour today",
+        "state_attributes": {
+          "gsi": { "name": "Index" },
+          "end": { "name": "End" }
+        }
+      },
+      "greenest_hour_24h": {
+        "name": "Greenest hour next 24 h",
+        "state_attributes": {
+          "gsi": { "name": "Index" },
+          "end": { "name": "End" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question / discussion
+    url: https://github.com/dabo53ck/gruenstromindex-ha/discussions
+    about: For usage questions and general discussion (not bug reports).
+  - name: The GrünstromIndex data itself
+    url: https://corrently.io/books/grunstromindex
+    about: Questions about how STROMDAO computes the index belong to STROMDAO.

@@ -1,0 +1,95 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "GrünstromIndex",
+        "description": "Prognose für lokalen Ökostrom an einer deutschen Postleitzahl, von STROMDAO (corrently.io). Die Daten stehen unter CC BY-NC-SA 4.0: nur nichtkommerzielle Nutzung.",
+        "data": {
+          "zip_code": "Postleitzahl",
+          "token": "Eigener API-Token (optional)"
+        },
+        "data_description": {
+          "zip_code": "Fünfstellige deutsche Postleitzahl.",
+          "token": "Leer lassen: Die Integration holt sich dann selbst einen kostenlosen Token. Nur nötig für einen Token aus console.corrently.io, zum Beispiel mit höherem Abruflimit."
+        }
+      }
+    },
+    "error": {
+      "invalid_zip_format": "Bitte eine fünfstellige deutsche Postleitzahl eingeben.",
+      "invalid_zip": "Die API hat für diese Postleitzahl keine Prognose.",
+      "invalid_token": "Die API hat diesen Token nicht akzeptiert.",
+      "cannot_connect": "Die GrünstromIndex-API ist nicht erreichbar. Bitte später erneut versuchen.",
+      "unknown": "Unerwartete Antwort der API, siehe Protokoll."
+    },
+    "abort": {
+      "already_configured": "Diese Postleitzahl ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "API-Token",
+        "data": {
+          "token": "Eigener API-Token (optional)"
+        },
+        "data_description": {
+          "token": "Leer lassen, um einen kostenlosen Token zu nutzen, den die Integration selbst holt."
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Die API hat diesen Token nicht akzeptiert.",
+      "cannot_connect": "Die GrünstromIndex-API ist nicht erreichbar. Bitte später erneut versuchen.",
+      "unknown": "Unerwartete Antwort der API, siehe Protokoll."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "green_now": {
+        "name": "Gerade grün",
+        "state_attributes": {
+          "gsi": { "name": "Index" },
+          "threshold": { "name": "Schwellwert" }
+        }
+      }
+    },
+    "number": {
+      "threshold": {
+        "name": "Schwellwert grün"
+      }
+    },
+    "sensor": {
+      "index": {
+        "name": "Index",
+        "state_attributes": {
+          "forecast": { "name": "Prognose" },
+          "ewind": { "name": "Wind (API-Rohwert)" },
+          "esolar": { "name": "Solar (API-Rohwert)" }
+        }
+      },
+      "co2_green": {
+        "name": "CO₂ Ökostrom"
+      },
+      "co2_standard": {
+        "name": "CO₂ Standardmix"
+      },
+      "solar_subindex": {
+        "name": "Solar-Teilindex"
+      },
+      "greenest_hour_today": {
+        "name": "Grünste Stunde heute",
+        "state_attributes": {
+          "gsi": { "name": "Index" },
+          "end": { "name": "Ende" }
+        }
+      },
+      "greenest_hour_24h": {
+        "name": "Grünste Stunde nächste 24 h",
+        "state_attributes": {
+          "gsi": { "name": "Index" },
+          "end": { "name": "Ende" }
+        }
+      }
+    }
+  }
+}
