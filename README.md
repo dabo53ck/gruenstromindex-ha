@@ -19,7 +19,12 @@ local renewables, hour by hour, with a forecast for the next four to five
 days. Use it to see when power is green, and to move flexible consumption
 (dishwasher, washing machine, car charging) into the greenest hours.
 
-This project is not affiliated with or endorsed by STROMDAO GmbH.
+> [!NOTE]
+> **Not affiliated** with or endorsed by STROMDAO GmbH.
+>
+> This integration was written with [Claude](https://claude.ai) (AI-assisted)
+> and is reviewed and tested by the maintainer on a live Home Assistant instance.
+
 *Kurzfassung auf Deutsch: [unten](#kurzfassung-auf-deutsch).*
 
 ## Requirements
