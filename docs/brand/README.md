@@ -14,9 +14,12 @@ Colours: house `#2BA84A` (dark variant `#3CC761`, brighter for dark
 backgrounds), leaf `#FFFFFF`, bolt in the house colour. Wordmark text
 `#1B2B45` / `#64748B` (dark variant `#E2E8F0` / `#94A3B8`).
 
-Each PNG has a matching `*.svg` source. Home Assistant (2026.3 and newer)
-loads these directly from this folder and picks the `dark_*` variant in dark
-mode; no `home-assistant/brands` PR is needed.
+The PNGs live in
+[`custom_components/gruenstromindex/brand/`](../../custom_components/gruenstromindex/brand/):
+Home Assistant (2026.3 and newer) loads them directly from there and picks
+the `dark_*` variant in dark mode; no `home-assistant/brands` PR is needed.
+This folder holds the matching `*.svg` sources, kept out of the integration
+folder because Home Assistant does not use them.
 
 The text in the logo SVGs is converted to outlines (Liberation Sans Bold and
 Regular), so it renders the same everywhere. The PNGs are rendered from the
