@@ -72,16 +72,26 @@ these entities:
 | **CO₂ green power** | sensor | Grams CO₂ per kWh for green power in the current hour (`gCO2eq/kWh`). |
 | **CO₂ standard mix** | sensor | Grams CO₂ per kWh for the standard power mix. The API leaves this value out at times; the sensor is *unknown* then. |
 | **Solar sub-index** | sensor | Sub-index for solar power alone, 0–100. |
-| **Greenest hour today** | sensor (timestamp) | Start of the coming hour with the highest index until midnight. *Unknown* in the last hour of the day. Attributes: `gsi`, `end`. |
+| **Greenest hour today** | sensor (timestamp) | Start of the coming hour with the highest index until midnight. *Unknown* in the last hour of the day. Attributes: `gsi`, `end`, `same_index_hours`, `same_index_until` (see below). |
 | **Greenest hour next 24 h** | sensor (timestamp) | The same for the next 24 full hours. |
 | **Green now** | binary sensor | On while the index of the current hour is at least the threshold. Attributes: `gsi`, `threshold`. |
+| **Greenest now** | binary sensor | On while no hour of the next 24 full hours has a higher index than the current one: starting now is as green as waiting. *Unknown* in the last hour of the forecast. Attributes: `gsi`, `best_gsi_24h`. |
 | **Green threshold** | number (setting) | Threshold for *Green now*, 0–100, default 50. Kept across restarts. |
 
 The greenest-hour sensors only count hours that have not started yet, so
 their time always lies ahead. Once the greenest hour starts, they move on to
 the next one; whether the current hour is green is what **Index** and
-**Green now** show. Of several hours with the same index, the earliest
+**Green now** show, and whether it is as green as it gets is what
+**Greenest now** shows. Of several hours with the same index, the earliest
 counts as the greenest.
+
+The API often gives the same top index for many hours in a row, sometimes
+for most of the forecast. The greenest-hour sensors then name the next hour,
+every hour, although the current hour is just as green. Two attributes show
+such a plateau: `same_index_hours` counts the hours of the sensor's window
+with the greenest index, and `same_index_until` is the end of the unbroken
+run of them that starts with the greenest hour. In that case **Greenest now**
+is on, and there is no point in waiting.
 
 ### Forecast attribute
 
@@ -145,6 +155,30 @@ the start of that hour and follows the sensor when the forecast changes):
 triggers:
   - trigger: time
     at: sensor.grunstromindex_berlin_greenest_hour_next_24_h
+```
+
+Start the dishwasher once it is ready and no coming hour is greener. The
+second trigger covers a dishwasher that gets ready while the sensor is
+already on:
+
+```yaml
+triggers:
+  - trigger: state
+    entity_id:
+      - binary_sensor.grunstromindex_berlin_greenest_now
+      - input_boolean.dishwasher_ready
+    to: "on"
+conditions:
+  - condition: state
+    entity_id: binary_sensor.grunstromindex_berlin_greenest_now
+    state: "on"
+  - condition: state
+    entity_id: input_boolean.dishwasher_ready
+    state: "on"
+actions:
+  - action: switch.turn_on
+    target:
+      entity_id: switch.dishwasher
 ```
 
 Average index of the next three hours, as a template:
@@ -212,8 +246,13 @@ Prognose für die nächsten vier bis fünf Tage.
 - **Entitäten:** Index, CO₂ Ökostrom, CO₂ Standardmix, Solar-Teilindex,
   grünste Stunde heute und in den nächsten 24 h (nur kommende Stunden, der
   Wert liegt immer in der Zukunft), Binärsensor „Gerade grün“ mit
-  einstellbarem Schwellwert (Standard 50). Die Stundenprognose steht im
-  Attribut `forecast` des Index-Sensors.
+  einstellbarem Schwellwert (Standard 50) und Binärsensor „Jetzt am
+  grünsten“ (keine Stunde der nächsten 24 h ist grüner als die aktuelle).
+  Die Stundenprognose steht im Attribut `forecast` des Index-Sensors.
+- **Gleichstand:** Die API liefert oft viele Stunden mit demselben
+  Höchstwert. Dann nennen die Grünste-Stunde-Sensoren jede Stunde die
+  nächste; die Attribute `same_index_hours` und `same_index_until` zeigen
+  das Plateau, und „Jetzt am grünsten“ ist an.
 - **Abruf:** einmal pro Stunde (Fair Use). Zur vollen Stunde wechseln die Werte
   ohne neuen Abruf auf die nächste Prognosestunde.
 - **Daten:** STROMDAO GmbH, Lizenz CC BY-NC-SA 4.0, nur nichtkommerzielle

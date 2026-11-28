@@ -51,6 +51,13 @@
           "gsi": { "name": "Index" },
           "threshold": { "name": "Threshold" }
         }
+      },
+      "greenest_now": {
+        "name": "Greenest now",
+        "state_attributes": {
+          "gsi": { "name": "Index" },
+          "best_gsi_24h": { "name": "Best index next 24 h" }
+        }
       }
     },
     "number": {
@@ -80,14 +87,18 @@
         "name": "Greenest hour today",
         "state_attributes": {
           "gsi": { "name": "Index" },
-          "end": { "name": "End" }
+          "end": { "name": "End" },
+          "same_index_hours": { "name": "Hours with the same index" },
+          "same_index_until": { "name": "Same index until" }
         }
       },
       "greenest_hour_24h": {
         "name": "Greenest hour next 24 h",
         "state_attributes": {
           "gsi": { "name": "Index" },
-          "end": { "name": "End" }
+          "end": { "name": "End" },
+          "same_index_hours": { "name": "Hours with the same index" },
+          "same_index_until": { "name": "Same index until" }
         }
       }
     }

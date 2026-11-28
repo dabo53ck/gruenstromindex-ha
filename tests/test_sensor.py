@@ -53,6 +53,21 @@ def _greenest(now: datetime, end: datetime) -> dict[str, Any] | None:
     return max(hours, key=lambda hour: round(hour["gsi"], 2)) if hours else None
 
 
+def _same_index(now: datetime, end: datetime, best: dict[str, Any]) -> tuple[int, str]:
+    """Expected count and end of the run of hours with the index of ``best``."""
+    now_ms, end_ms = now.timestamp() * 1000, end.timestamp() * 1000
+    hours = sorted(
+        (h for h in fixture_hours() if now_ms < h["timeframe"]["start"] < end_ms),
+        key=lambda hour: hour["timeframe"]["start"],
+    )
+    gsi = round(best["gsi"], 2)
+    until = best["timeframe"]["end"]
+    for hour in hours:
+        if hour["timeframe"]["start"] == until and round(hour["gsi"], 2) == gsi:
+            until = hour["timeframe"]["end"]
+    return sum(round(hour["gsi"], 2) == gsi for hour in hours), _iso(until)
+
+
 async def test_current_hour_values(
     hass: HomeAssistant,
     frozen: FrozenDateTimeFactory,
@@ -160,6 +175,31 @@ async def test_greenest_hours(
         assert state.state == _iso(expected["timeframe"]["start"]), key
         assert state.attributes["gsi"] == round(expected["gsi"], 2)
         assert state.attributes["end"] == _iso(expected["timeframe"]["end"])
+        count, until = _same_index(now, end, expected)
+        assert state.attributes["same_index_hours"] == count, key
+        assert state.attributes["same_index_until"] == until, key
+
+
+async def test_greenest_hour_plateau(
+    hass: HomeAssistant,
+    frozen: FrozenDateTimeFactory,
+    mock_api: AiohttpClientMocker,
+    mock_config_entry: MockConfigEntry,
+) -> None:
+    """The fixture repeats its top index 51.3 for many hours.
+
+    The earliest of them wins; the attributes count all of them in the
+    window and give the end of the first unbroken run (14:00 to 17:00 UTC).
+    """
+    await setup_entry(hass, mock_config_entry)
+
+    for key, count in (("greenest_hour_today", 5), ("greenest_hour_24h", 20)):
+        state = hass.states.get(entity_id(hass, "sensor", key))
+        assert state.state == "2026-11-26T14:00:00+00:00", key
+        assert state.attributes["gsi"] == 51.3
+        assert state.attributes["end"] == "2026-11-26T15:00:00+00:00"
+        assert state.attributes["same_index_hours"] == count, key
+        assert state.attributes["same_index_until"] == "2026-11-26T17:00:00+00:00"
 
 
 async def test_greenest_hour_moves_on_when_it_starts(

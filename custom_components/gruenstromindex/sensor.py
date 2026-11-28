@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import datetime
 from typing import Any
 
 from homeassistant.components.sensor import (
@@ -19,7 +19,7 @@ from homeassistant.util import dt as dt_util
 
 from .api import HourForecast
 from .coordinator import GsiConfigEntry, GsiCoordinator
-from .entity import GsiEntity
+from .entity import GsiEntity, end_of_next_24h, end_of_today
 
 PARALLEL_UPDATES = 0
 
@@ -55,14 +55,9 @@ HOUR_SENSORS: tuple[GsiHourSensorDescription, ...] = (
 )
 
 
-def _end_of_today(now: datetime) -> datetime:
-    """Next local midnight."""
-    return dt_util.start_of_local_day(dt_util.as_local(now).date() + timedelta(days=1))
-
-
-def _end_of_next_24h(now: datetime) -> datetime:
-    """The 24 full hours after the current one."""
-    return now.replace(minute=0, second=0, microsecond=0) + timedelta(hours=25)
+def _greenest(hours: tuple[HourForecast, ...]) -> HourForecast | None:
+    """The hour with the highest index; max() keeps the earliest of equals."""
+    return max(hours, key=lambda hour: hour.gsi, default=None)
 
 
 async def async_setup_entry(
@@ -76,8 +71,8 @@ async def async_setup_entry(
         [
             GsiIndexSensor(coordinator),
             *(GsiHourSensor(coordinator, description) for description in HOUR_SENSORS),
-            GsiGreenestHourSensor(coordinator, "greenest_hour_today", _end_of_today),
-            GsiGreenestHourSensor(coordinator, "greenest_hour_24h", _end_of_next_24h),
+            GsiGreenestHourSensor(coordinator, "greenest_hour_today", end_of_today),
+            GsiGreenestHourSensor(coordinator, "greenest_hour_24h", end_of_next_24h),
         ]
     )
 
@@ -154,8 +149,11 @@ class GsiGreenestHourSensor(GsiEntity, SensorEntity):
 
     Only hours that have not started yet count, so the value always lies
     ahead (and a time trigger on it can still fire); the current hour is
-    what the index and "green now" show. Of several hours with the same
-    index, the earliest wins.
+    what the index and "green now" show, and "greenest now" tells whether
+    it is as green as it gets. Of several hours with the same index, the
+    earliest wins; the API often repeats its top value for many hours in
+    a row, so the attributes say how many hours share it and until when
+    it lasts from the greenest hour on.
     """
 
     _attr_device_class = SensorDeviceClass.TIMESTAMP
@@ -170,15 +168,12 @@ class GsiGreenestHourSensor(GsiEntity, SensorEntity):
         super().__init__(coordinator, key)
         self._window_end = window_end
 
-    def _best(self) -> HourForecast | None:
+    def _window(self) -> tuple[HourForecast, ...]:
         now = dt_util.utcnow()
-        end = self._window_end(now)
-        hours = [
-            hour
-            for hour in self.coordinator.data.hours_from(now)
-            if now < hour.start < end
-        ]
-        return max(hours, key=lambda hour: hour.gsi) if hours else None
+        return self.coordinator.data.hours_ahead(now, self._window_end(now))
+
+    def _best(self) -> HourForecast | None:
+        return _greenest(self._window())
 
     @property
     def available(self) -> bool:
@@ -193,6 +188,24 @@ class GsiGreenestHourSensor(GsiEntity, SensorEntity):
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
-        """Index and end of the greenest hour."""
-        best = self._best()
-        return {} if best is None else {"gsi": best.gsi, "end": best.end.isoformat()}
+        """Index and end of the greenest hour, and the hours that share its index.
+
+        ``same_index_hours`` counts all hours of the window with that index;
+        ``same_index_until`` is the end of the unbroken run of such hours
+        that starts with the greenest hour. Both stay within the window.
+        """
+        hours = self._window()
+        best = _greenest(hours)
+        if best is None:
+            return {}
+        until = best.end
+        for hour in hours[hours.index(best) + 1 :]:
+            if hour.gsi != best.gsi or hour.start != until:
+                break
+            until = hour.end
+        return {
+            "gsi": best.gsi,
+            "end": best.end.isoformat(),
+            "same_index_hours": sum(hour.gsi == best.gsi for hour in hours),
+            "same_index_until": until.isoformat(),
+        }

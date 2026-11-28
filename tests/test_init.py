@@ -59,6 +59,7 @@ async def test_setup_and_unload(
             "greenest_hour_today",
             "greenest_hour_24h",
             "green_now",
+            "greenest_now",
             "threshold",
         )
     )

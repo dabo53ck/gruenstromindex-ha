@@ -51,6 +51,13 @@
           "gsi": { "name": "Index" },
           "threshold": { "name": "Schwellwert" }
         }
+      },
+      "greenest_now": {
+        "name": "Jetzt am grünsten",
+        "state_attributes": {
+          "gsi": { "name": "Index" },
+          "best_gsi_24h": { "name": "Bester Index nächste 24 h" }
+        }
       }
     },
     "number": {
@@ -80,14 +87,18 @@
         "name": "Grünste Stunde heute",
         "state_attributes": {
           "gsi": { "name": "Index" },
-          "end": { "name": "Ende" }
+          "end": { "name": "Ende" },
+          "same_index_hours": { "name": "Stunden mit gleichem Index" },
+          "same_index_until": { "name": "Gleicher Index bis" }
         }
       },
       "greenest_hour_24h": {
         "name": "Grünste Stunde nächste 24 h",
         "state_attributes": {
           "gsi": { "name": "Index" },
-          "end": { "name": "Ende" }
+          "end": { "name": "Ende" },
+          "same_index_hours": { "name": "Stunden mit gleichem Index" },
+          "same_index_until": { "name": "Gleicher Index bis" }
         }
       }
     }

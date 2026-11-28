@@ -23,9 +23,13 @@ follows SemVer, including pre-release identifiers such as `0.1.0-rc.1`.
   greenest hour today, greenest hour next 24 h (coming hours only, so a
   time trigger on them fires at the start of that hour). The index sensor has the
   hourly forecast as an attribute (not recorded) and the raw `ewind` /
-  `esolar` values.
+  `esolar` values. The greenest-hour sensors show with `same_index_hours`
+  and `same_index_until` how many hours share the top index and until when
+  it lasts, as the API often repeats its top value for many hours.
 - Binary sensor "Green now" with a threshold number entity (0–100, default
   50, restored after a restart).
+- Binary sensor "Greenest now": on while no hour of the next 24 hours has a
+  higher index than the current one.
 - Diagnostics without zip code, city or tokens; log lines name the entry by
   its ID, not by the zip code.
 - HACS: shown for Germany (`country: DE`); manifest with the category

@@ -1,8 +1,8 @@
-"""Tests for the binary sensor "green now" and its threshold."""
+"""Tests for the binary sensors "green now" (with its threshold) and "greenest now"."""
 
 from __future__ import annotations
 
-from datetime import timedelta
+from datetime import UTC, datetime, timedelta
 
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.components.number import (
@@ -12,7 +12,13 @@ from homeassistant.components.number import (
 from homeassistant.components.number import (
     DOMAIN as NUMBER_DOMAIN,
 )
-from homeassistant.const import ATTR_ENTITY_ID, STATE_OFF, STATE_ON, STATE_UNAVAILABLE
+from homeassistant.const import (
+    ATTR_ENTITY_ID,
+    STATE_OFF,
+    STATE_ON,
+    STATE_UNAVAILABLE,
+    STATE_UNKNOWN,
+)
 from homeassistant.core import HomeAssistant, State
 from pytest_homeassistant_custom_component.common import (
     MockConfigEntry,
@@ -103,6 +109,60 @@ async def test_unavailable_after_forecast_end(
     async_fire_time_changed(hass, later)
     await hass.async_block_till_done()
 
-    green = hass.states.get(entity_id(hass, "binary_sensor", "green_now"))
-    assert green.state == STATE_UNAVAILABLE
+    for key in ("green_now", "greenest_now"):
+        state = hass.states.get(entity_id(hass, "binary_sensor", key))
+        assert state.state == STATE_UNAVAILABLE, key
     assert hass.states.get(entity_id(hass, "number", "threshold")).state == "50.0"
+
+
+async def _move_to(
+    hass: HomeAssistant, frozen: FrozenDateTimeFactory, when: datetime
+) -> None:
+    frozen.move_to(when)
+    async_fire_time_changed(hass, when)
+    await hass.async_block_till_done()
+
+
+async def test_greenest_now(
+    hass: HomeAssistant,
+    frozen: FrozenDateTimeFactory,
+    mock_api: AiohttpClientMocker,
+    mock_config_entry: MockConfigEntry,
+) -> None:
+    """On while no hour of the next 24 hours beats the current one.
+
+    In the fixture 13:00 to 17:00 UTC share the top index 51.3; 17:00 has
+    36.1 and the top value comes back at 21:00. The switch to the new hour
+    happens one second past the hour, with the other sensors.
+    """
+    await setup_entry(hass, mock_config_entry)
+    greenest = entity_id(hass, "binary_sensor", "greenest_now")
+    state = hass.states.get(greenest)
+    assert state.state == STATE_ON
+    assert state.attributes["gsi"] == 51.3
+    assert state.attributes["best_gsi_24h"] == 51.3
+
+    await _move_to(hass, frozen, datetime(2026, 11, 26, 16, 59, tzinfo=UTC))
+    assert hass.states.get(greenest).state == STATE_ON
+
+    await _move_to(hass, frozen, datetime(2026, 11, 26, 17, 0, 1, tzinfo=UTC))
+    state = hass.states.get(greenest)
+    assert state.state == STATE_OFF
+    assert state.attributes["gsi"] == 36.1
+    assert state.attributes["best_gsi_24h"] == 51.3
+
+
+async def test_greenest_now_unknown_in_last_hour(
+    hass: HomeAssistant,
+    frozen: FrozenDateTimeFactory,
+    mock_api: AiohttpClientMocker,
+    mock_config_entry: MockConfigEntry,
+) -> None:
+    """In the last hour of the forecast there is nothing to compare with."""
+    await setup_entry(hass, mock_config_entry)
+    await _move_to(hass, frozen, datetime(2026, 11, 30, 22, 30, tzinfo=UTC))
+
+    state = hass.states.get(entity_id(hass, "binary_sensor", "greenest_now"))
+    assert state.state == STATE_UNKNOWN
+    assert state.attributes["gsi"] is not None
+    assert state.attributes["best_gsi_24h"] is None

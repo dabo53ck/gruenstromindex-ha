@@ -88,6 +88,10 @@ class Prediction:
         """The hour containing ``when`` and all later hours."""
         return tuple(hour for hour in self.hours if hour.end > when)
 
+    def hours_ahead(self, now: datetime, end: datetime) -> tuple[HourForecast, ...]:
+        """The hours that start after ``now`` and before ``end``, in order."""
+        return tuple(hour for hour in self.hours if now < hour.start < end)
+
 
 @dataclass(frozen=True, slots=True)
 class ApiToken:
