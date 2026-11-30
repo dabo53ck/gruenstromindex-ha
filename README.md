@@ -77,6 +77,7 @@ these entities:
 | **Green now** | binary sensor | On while the index of the current hour is at least the threshold. Attributes: `gsi`, `threshold`. |
 | **Greenest now** | binary sensor | On while no hour of the next 24 full hours has a higher index than the current one: starting now is as green as waiting. *Unknown* in the last hour of the forecast. Attributes: `gsi`, `best_gsi_24h`. |
 | **Green threshold** | number (setting) | Threshold for *Green now*, 0–100, default 50. Kept across restarts. |
+| **Forecast changed** | sensor (timestamp, diagnostic) | When a fetch last brought other forecast values, see below. Attribute: `forecast_end`, the end of the forecast. |
 
 The greenest-hour sensors only count hours that have not started yet, so
 their time always lies ahead. Once the greenest hour starts, they move on to
@@ -124,6 +125,15 @@ covers the current hour, and become unavailable only after that. At times the
 API sends a forecast that only starts with the next hour; the current hour
 then comes from the previous forecast. The last forecast is kept in Home
 Assistant's `.storage` folder, so both also work right after a restart.
+
+The API at times keeps sending the same forecast for days, although every
+fetch works. **Forecast changed** shows when a fetch last brought other
+values; hours that are over and drop out of the forecast do not count.
+Normally the values change several times a day, so more than about six
+hours without a change points to stale data at the API. Answers can also
+come from a cache in front of the API for up to four hours. After an update
+from 0.1.0-rc.2 the sensor is *unknown* until the forecast changes for the
+first time.
 
 ## Examples
 
@@ -188,6 +198,24 @@ Average index of the next three hours, as a template:
 {{ (hours | map(attribute='gsi') | sum / hours | count) | round(1) }}
 ```
 
+Get a notification when the forecast has not changed for six hours (the
+template is checked every minute and stays off while the sensor is
+*unknown*):
+
+```yaml
+triggers:
+  - trigger: template
+    value_template: >
+      {% set changed = states('sensor.grunstromindex_berlin_forecast_changed')
+         | as_datetime(none) %}
+      {{ changed is not none and now() - changed > timedelta(hours=6) }}
+actions:
+  - action: persistent_notification.create
+    data:
+      title: GrünstromIndex
+      message: The forecast has not changed for six hours.
+```
+
 ## Energy dashboard
 
 The CO₂ card of the Home Assistant energy dashboard only works with the
@@ -207,8 +235,8 @@ do not show up there. Use them in your own cards and automations.
   days) and renews it a day before it expires. The token is sent as a query
   parameter, because the API ignores it in a header. The free token is kept
   in memory only; no token is ever written to the log or to `.storage`.
-- **Stored data:** the last forecast (zip code, city and the hourly values)
-  is kept in `.storage/gruenstromindex.<entry id>` and deleted with the
+- **Stored data:** the last forecast (zip code, city, the hourly values and
+  when they last changed) is kept in `.storage/gruenstromindex.<entry id>` and deleted with the
   entry.
 - **Code:** MIT license, see [LICENSE](LICENSE).
 
@@ -222,6 +250,9 @@ do not show up there. Use them in your own cards and automations.
   API sent a forecast that starts with the next hour, and a new entry has no
   previous forecast to fill in. The values come back on the full hour; a
   debug log line says so ("no data for the current hour").
+- **Forecast changed is hours old:** the API keeps sending the same
+  forecast. The integration still fetches every hour and shows new values
+  as soon as the API has them.
 - **Log warning about the token:** the API did not accept your own token and
   answered anonymously. Check it, or clear it under **Configure**.
 - **Diagnostics:** three-dot menu of the entry, **Download diagnostics**. Zip
@@ -255,5 +286,9 @@ Prognose für die nächsten vier bis fünf Tage.
   das Plateau, und „Jetzt am grünsten“ ist an.
 - **Abruf:** einmal pro Stunde (Fair Use). Zur vollen Stunde wechseln die Werte
   ohne neuen Abruf auf die nächste Prognosestunde.
+- **Aktualität:** Der Diagnose-Sensor „Prognose geändert“ zeigt, wann ein
+  Abruf zuletzt andere Werte gebracht hat, das Attribut `forecast_end` das
+  Ende der Prognose. Mehr als etwa sechs Stunden ohne Änderung deuten auf
+  veraltete Daten bei der API hin.
 - **Daten:** STROMDAO GmbH, Lizenz CC BY-NC-SA 4.0, nur nichtkommerzielle
   Nutzung. Kein offizielles Projekt von STROMDAO.

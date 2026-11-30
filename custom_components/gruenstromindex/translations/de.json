@@ -100,6 +100,12 @@
           "same_index_hours": { "name": "Stunden mit gleichem Index" },
           "same_index_until": { "name": "Gleicher Index bis" }
         }
+      },
+      "forecast_changed": {
+        "name": "Prognose geändert",
+        "state_attributes": {
+          "forecast_end": { "name": "Prognose bis" }
+        }
       }
     }
   }

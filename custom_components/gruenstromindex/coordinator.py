@@ -41,8 +41,13 @@ def storage_key(entry_id: str) -> str:
     return f"{DOMAIN}.{entry_id}"
 
 
-def _to_stored(prediction: Prediction) -> dict[str, Any]:
+def _to_stored(
+    prediction: Prediction, forecast_changed: datetime | None
+) -> dict[str, Any]:
     return {
+        "forecast_changed": (
+            None if forecast_changed is None else forecast_changed.isoformat()
+        ),
         "zip_code": prediction.zip_code,
         "city": prediction.city,
         "token_accepted": prediction.token_accepted,
@@ -85,6 +90,30 @@ def _from_stored(data: Mapping[str, Any]) -> Prediction:
         hours=hours,
         token_accepted=bool(data["token_accepted"]),
     )
+
+
+def _changed_from_stored(data: Mapping[str, Any]) -> datetime | None:
+    """When the stored forecast last changed; None when unknown or unreadable.
+
+    Stores written by 0.1.0-rc.2 and earlier do not have it.
+    """
+    value = data.get("forecast_changed")
+    if not isinstance(value, str):
+        return None
+    changed = dt_util.parse_datetime(value)
+    return changed if changed is not None and changed.tzinfo is not None else None
+
+
+def forecast_differs(old: Prediction | None, new: Prediction) -> bool:
+    """True when ``new`` brings other values than ``old`` or ends at another time.
+
+    Hours of ``old`` that ``new`` no longer has because they are over do
+    not count: an unchanged forecast loses its first hour every hour.
+    """
+    if old is None or new.hours[-1].end != old.hours[-1].end:
+        return True
+    old_hours = {hour.start: hour for hour in old.hours}
+    return any(old_hours.get(hour.start) != hour for hour in new.hours)
 
 
 @dataclass(slots=True)
@@ -165,6 +194,7 @@ class GsiCoordinator(DataUpdateCoordinator[Prediction]):
         self._auto_token = AutoToken(client)
         self._failing = False
         self._own_token_warned = False
+        self._forecast_changed: datetime | None = None
         self._store: Store[dict[str, Any]] = Store(
             hass, STORAGE_VERSION, storage_key(entry.entry_id)
         )
@@ -184,6 +214,7 @@ class GsiCoordinator(DataUpdateCoordinator[Prediction]):
         except (KeyError, TypeError, ValueError) as err:
             _LOGGER.debug("Ignoring the stored forecast: %r", err)
             return
+        self._forecast_changed = _changed_from_stored(stored)
         _LOGGER.debug(
             "Loaded the stored forecast (%s to %s)",
             self.data.hours[0].start,
@@ -194,6 +225,16 @@ class GsiCoordinator(DataUpdateCoordinator[Prediction]):
     def using_previous_forecast(self) -> bool:
         """True while updates fail and the last forecast is still shown."""
         return self._failing
+
+    @property
+    def forecast_changed(self) -> datetime | None:
+        """When an update last brought other values; None when not known.
+
+        The API at times answers with the same forecast for days. An update
+        with the same values does not count, so this shows how old the
+        values really are.
+        """
+        return self._forecast_changed
 
     @property
     def own_token(self) -> str | None:
@@ -236,8 +277,12 @@ class GsiCoordinator(DataUpdateCoordinator[Prediction]):
             self._own_token_warned = True
         else:
             self._own_token_warned = False
+        if forecast_differs(self.data, prediction):
+            self._forecast_changed = dt_util.utcnow()
         prediction = self._fill_current_hour(prediction)
-        self._store.async_delay_save(lambda: _to_stored(prediction), STORAGE_SAVE_DELAY)
+        self._store.async_delay_save(
+            lambda: _to_stored(prediction, self._forecast_changed), STORAGE_SAVE_DELAY
+        )
         return prediction
 
     def _fill_current_hour(self, prediction: Prediction) -> Prediction:

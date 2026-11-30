@@ -13,6 +13,7 @@ from homeassistant.components.sensor import (
     SensorEntityDescription,
     SensorStateClass,
 )
+from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.util import dt as dt_util
@@ -73,6 +74,7 @@ async def async_setup_entry(
             *(GsiHourSensor(coordinator, description) for description in HOUR_SENSORS),
             GsiGreenestHourSensor(coordinator, "greenest_hour_today", end_of_today),
             GsiGreenestHourSensor(coordinator, "greenest_hour_24h", end_of_next_24h),
+            GsiForecastChangedSensor(coordinator),
         ]
     )
 
@@ -209,3 +211,29 @@ class GsiGreenestHourSensor(GsiEntity, SensorEntity):
             "same_index_hours": sum(hour.gsi == best.gsi for hour in hours),
             "same_index_until": until.isoformat(),
         }
+
+
+class GsiForecastChangedSensor(GsiEntity, SensorEntity):
+    """When an update last brought other forecast values.
+
+    The API at times keeps answering with the same forecast for days. The
+    hourly fetch still works then, so only this shows that the values are
+    old; unknown until the first change after an update from 0.1.0-rc.2.
+    """
+
+    _attr_device_class = SensorDeviceClass.TIMESTAMP
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+
+    def __init__(self, coordinator: GsiCoordinator) -> None:
+        """Set up the sensor."""
+        super().__init__(coordinator, "forecast_changed")
+
+    @property
+    def native_value(self) -> datetime | None:
+        """When the forecast values last changed."""
+        return self.coordinator.forecast_changed
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        """End of the last hour of the forecast."""
+        return {"forecast_end": self.coordinator.data.hours[-1].end.isoformat()}

@@ -49,6 +49,7 @@ async def test_diagnostics_redacts_location_and_token(
     assert result["using_previous_forecast"] is False
     assert result["threshold"] == 50
     assert result["forecast"]["hours"] == 107
+    assert result["forecast"]["changed"] == NOW.isoformat()
     assert result["forecast"]["current_hour"]["start"] == (
         NOW.replace(minute=0).isoformat()
     )

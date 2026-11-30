@@ -30,6 +30,10 @@ follows SemVer, including pre-release identifiers such as `0.1.0-rc.1`.
   50, restored after a restart).
 - Binary sensor "Greenest now": on while no hour of the next 24 hours has a
   higher index than the current one.
+- Diagnostic sensor "Forecast changed": when a fetch last brought other
+  forecast values, kept across restarts, with the end of the forecast as
+  the attribute `forecast_end`. The API at times sends the same forecast
+  for days; this makes it visible.
 - Diagnostics without zip code, city or tokens; log lines name the entry by
   its ID, not by the zip code.
 - HACS: shown for Germany (`country: DE`); manifest with the category
