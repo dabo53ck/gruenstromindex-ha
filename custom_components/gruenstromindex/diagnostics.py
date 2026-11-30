@@ -33,6 +33,9 @@ async def async_get_config_entry_diagnostics(
         "using_previous_forecast": coordinator.using_previous_forecast,
         "threshold": entry.runtime_data.threshold,
         "forecast": {
+            "changed": None
+            if coordinator.forecast_changed is None
+            else coordinator.forecast_changed.isoformat(),
             "hours": len(prediction.hours),
             "first_start": prediction.hours[0].start.isoformat(),
             "last_end": prediction.hours[-1].end.isoformat(),

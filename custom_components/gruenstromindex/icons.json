@@ -37,6 +37,9 @@
       },
       "greenest_hour_24h": {
         "default": "mdi:clock-check-outline"
+      },
+      "forecast_changed": {
+        "default": "mdi:update"
       }
     }
   }

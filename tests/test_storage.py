@@ -4,12 +4,13 @@ from __future__ import annotations
 
 import json
 import logging
-from datetime import timedelta
+from datetime import datetime, timedelta
 from typing import Any
 
 import pytest
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.config_entries import ConfigEntryState
+from homeassistant.const import STATE_UNKNOWN
 from homeassistant.core import HomeAssistant
 from pytest_homeassistant_custom_component.common import (
     MockConfigEntry,
@@ -41,12 +42,12 @@ from .conftest import (
 )
 
 
-def _stored_fixture() -> dict[str, Any]:
+def _stored_fixture(forecast_changed: datetime | None = None) -> dict[str, Any]:
     """The fixture forecast as the integration stores it."""
     prediction = parse_prediction(
         ZIP, load_fixture("prediction_10117.json"), token_sent=True
     )
-    return _to_stored(prediction)
+    return _to_stored(prediction, forecast_changed)
 
 
 def _put(hass_storage: dict[str, Any], entry: MockConfigEntry, data: Any) -> None:
@@ -82,7 +83,7 @@ async def test_forecast_is_stored(
     await _flush_store(hass, frozen)
 
     stored = hass_storage[storage_key(mock_config_entry.entry_id)]["data"]
-    assert stored == _stored_fixture()
+    assert stored == _stored_fixture(NOW)
     assert FREE_TOKEN not in json.dumps(stored)
 
 
@@ -124,6 +125,52 @@ async def test_stored_forecast_while_api_is_down(
     assert mock_config_entry.runtime_data.coordinator.using_previous_forecast
     state = hass.states.get(entity_id(hass, "sensor", "index"))
     assert float(state.state) == round(fixture_hour_at(NOW)["gsi"], 2)
+
+
+async def test_forecast_changed_survives_a_restart(
+    hass: HomeAssistant,
+    frozen: FrozenDateTimeFactory,
+    mock_api: AiohttpClientMocker,
+    mock_config_entry: MockConfigEntry,
+    hass_storage: dict[str, Any],
+) -> None:
+    """The same forecast after a restart keeps the stored time of change."""
+    earlier = NOW - timedelta(hours=5)
+    _put(hass_storage, mock_config_entry, _stored_fixture(earlier))
+    await setup_entry(hass, mock_config_entry)
+
+    state = hass.states.get(entity_id(hass, "sensor", "forecast_changed"))
+    assert state.state == earlier.isoformat()
+
+
+@pytest.mark.parametrize(
+    "value",
+    [None, "not a time", "2026-11-26T08:30:00", 5, "missing"],
+)
+async def test_unknown_forecast_changed_after_a_restart(
+    hass: HomeAssistant,
+    frozen: FrozenDateTimeFactory,
+    mock_api: AiohttpClientMocker,
+    mock_config_entry: MockConfigEntry,
+    hass_storage: dict[str, Any],
+    value: Any,
+) -> None:
+    """Without a readable stored time (0.1.0-rc.2 stores none) it stays unknown.
+
+    It stays unknown until the forecast changes, as the time of the last
+    change is not known.
+    """
+    stored = _stored_fixture()
+    if value == "missing":
+        del stored["forecast_changed"]
+    else:
+        stored["forecast_changed"] = value
+    _put(hass_storage, mock_config_entry, stored)
+    await setup_entry(hass, mock_config_entry)
+
+    state = hass.states.get(entity_id(hass, "sensor", "forecast_changed"))
+    assert state.state == STATE_UNKNOWN
+    assert mock_config_entry.runtime_data.coordinator.forecast_changed is None
 
 
 @pytest.mark.parametrize(

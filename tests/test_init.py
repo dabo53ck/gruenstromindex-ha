@@ -61,6 +61,7 @@ async def test_setup_and_unload(
             "green_now",
             "greenest_now",
             "threshold",
+            "forecast_changed",
         )
     )
     assert all(entity.device_id == device.id for entity in entities)

@@ -3,21 +3,30 @@
 from __future__ import annotations
 
 import logging
+from dataclasses import replace
 from datetime import datetime, timedelta
 from typing import Any
 
 import pytest
 from freezegun.api import FrozenDateTimeFactory
-from homeassistant.const import STATE_UNAVAILABLE
+from homeassistant.const import STATE_UNAVAILABLE, EntityCategory
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant_custom_component.common import (
     MockConfigEntry,
     async_fire_time_changed,
 )
 from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
 
-from custom_components.gruenstromindex.api import PREDICTION_URL, TOKEN_URL
+from custom_components.gruenstromindex.api import (
+    PREDICTION_URL,
+    TOKEN_URL,
+    HourForecast,
+    Prediction,
+    parse_prediction,
+)
 from custom_components.gruenstromindex.const import CONF_TOKEN, UPDATE_INTERVAL
+from custom_components.gruenstromindex.coordinator import forecast_differs
 
 from .conftest import (
     FREE_TOKEN,
@@ -304,3 +313,87 @@ async def test_log_does_not_name_the_zip_code(
     assert any("Update failed" in line for line in ours)
     assert any(mock_config_entry.entry_id in line for line in ours)
     assert not [line for line in ours if ZIP in line]
+
+
+def _fixture_prediction() -> Prediction:
+    return parse_prediction(ZIP, load_fixture("prediction_10117.json"), token_sent=True)
+
+
+def _with_hours(prediction: Prediction, hours: tuple[HourForecast, ...]) -> Prediction:
+    return replace(prediction, hours=hours)
+
+
+def _last_gsi_raised(prediction: Prediction) -> Prediction:
+    last = replace(prediction.hours[-1], gsi=prediction.hours[-1].gsi + 1)
+    return _with_hours(prediction, (*prediction.hours[:-1], last))
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "differs"),
+    [
+        pytest.param(None, lambda p: p, True, id="first-forecast"),
+        pytest.param(lambda p: p, lambda p: p, False, id="same"),
+        pytest.param(
+            lambda p: p, lambda p: _with_hours(p, p.hours[1:]), False, id="hour-over"
+        ),
+        pytest.param(lambda p: p, _last_gsi_raised, True, id="other-value"),
+        pytest.param(
+            lambda p: _with_hours(p, p.hours[:-1]), lambda p: p, True, id="longer"
+        ),
+        pytest.param(
+            lambda p: p, lambda p: _with_hours(p, p.hours[:-1]), True, id="shorter"
+        ),
+    ],
+)
+def test_forecast_differs(old: Any, new: Any, differs: bool) -> None:
+    """Only other values or another end count, not hours that are over."""
+    prediction = _fixture_prediction()
+    assert (
+        forecast_differs(None if old is None else old(prediction), new(prediction))
+        is differs
+    )
+
+
+async def test_forecast_changed_sensor(
+    hass: HomeAssistant,
+    frozen: FrozenDateTimeFactory,
+    mock_api: AiohttpClientMocker,
+    mock_config_entry: MockConfigEntry,
+) -> None:
+    """The sensor moves only when an update brings other values.
+
+    The same answer again, a failed update and a forecast that only lost
+    the hours that are over keep the time of the last change.
+    """
+    await setup_entry(hass, mock_config_entry)
+    changed = entity_id(hass, "sensor", "forecast_changed")
+    entry = er.async_get(hass).async_get(changed)
+    assert entry is not None
+    assert entry.entity_category is EntityCategory.DIAGNOSTIC
+
+    state = hass.states.get(changed)
+    assert state.state == NOW.isoformat()
+    last_end = load_fixture("prediction_10117.json")["forecast"][-1]["timeframe"]["end"]
+    assert datetime.fromisoformat(state.attributes["forecast_end"]).timestamp() == (
+        last_end / 1000
+    )
+
+    await _next_update(hass, frozen)
+    assert hass.states.get(changed).state == NOW.isoformat()
+
+    mock_api.clear_requests()
+    mock_api.get(PREDICTION_URL, status=500)
+    await _next_update(hass, frozen)
+    assert hass.states.get(changed).state == NOW.isoformat()
+
+    mock_api.clear_requests()
+    mock_api.get(PREDICTION_URL, json=_forecast_from(NOW + 3 * UPDATE_INTERVAL))
+    await _next_update(hass, frozen)
+    assert hass.states.get(changed).state == NOW.isoformat()
+
+    answer = load_fixture("prediction_10117.json")
+    answer["forecast"][-1]["gsi"] += 1
+    mock_api.clear_requests()
+    mock_api.get(PREDICTION_URL, json=answer)
+    await _next_update(hass, frozen)
+    assert hass.states.get(changed).state == (NOW + 4 * UPDATE_INTERVAL).isoformat()
