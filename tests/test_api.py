@@ -16,7 +16,7 @@ from custom_components.gruenstromindex.api import (
     TOKEN_URL,
     GsiClient,
     GsiConnectionError,
-    GsiInvalidZipError,
+    GsiNoForecastError,
     GsiResponseError,
     parse_prediction,
 )
@@ -68,10 +68,25 @@ def test_token_accepted_only_when_sent_and_verified() -> None:
     ).token_accepted
 
 
-def test_parse_unknown_zip() -> None:
-    """A degraded answer without location means an unknown zip code."""
-    with pytest.raises(GsiInvalidZipError):
-        parse_prediction("00000", load_fixture("unknown_zip.json"), token_sent=False)
+@pytest.mark.parametrize(
+    ("name", "zip_code"),
+    [("unknown_zip.json", "00000"), ("forecast_unavailable.json", ZIP)],
+)
+def test_parse_no_forecast(name: str, zip_code: str) -> None:
+    """An unknown zip code and an outage give the same answer with a reason."""
+    with pytest.raises(
+        GsiNoForecastError, match=r"\(gsi_forecast_unavailable\)"
+    ) as err:
+        parse_prediction(zip_code, load_fixture(name), token_sent=False)
+    assert err.value.reason == "gsi_forecast_unavailable"
+
+
+@pytest.mark.parametrize("reason", [None, "", 42])
+def test_parse_no_forecast_without_reason(reason: Any) -> None:
+    """A missing or odd reason is not passed on."""
+    with pytest.raises(GsiNoForecastError, match="no reason given") as err:
+        parse_prediction(ZIP, {"forecast": [], "reason": reason}, token_sent=False)
+    assert err.value.reason is None
 
 
 @pytest.mark.parametrize(
@@ -80,7 +95,6 @@ def test_parse_unknown_zip() -> None:
         [],
         {"err": True, "message": "Rate limit"},
         {"location": {"city": "Berlin"}},
-        {"forecast": [], "degraded": True, "location": {"city": "Berlin"}},
         {"forecast": ["no object"]},
         {"forecast": [_hour(gsi=None)]},
         {"forecast": [_hour(gsi=True)]},

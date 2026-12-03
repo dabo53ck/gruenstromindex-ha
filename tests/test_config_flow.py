@@ -13,7 +13,11 @@ from homeassistant.data_entry_flow import FlowResultType
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
 
-from custom_components.gruenstromindex.api import PREDICTION_URL, TOKEN_URL
+from custom_components.gruenstromindex.api import (
+    PREDICTION_URL,
+    REFERENCE_ZIP,
+    TOKEN_URL,
+)
 from custom_components.gruenstromindex.const import (
     CONF_CITY,
     CONF_TOKEN,
@@ -113,11 +117,6 @@ async def test_user_flow_city_missing(
     [
         ({"json": {}}, {CONF_ZIP_CODE: "1011"}, {CONF_ZIP_CODE: "invalid_zip_format"}),
         ({"json": {}}, {CONF_ZIP_CODE: "abcde"}, {CONF_ZIP_CODE: "invalid_zip_format"}),
-        (
-            {"json": load_fixture("unknown_zip.json")},
-            {CONF_ZIP_CODE: "00000"},
-            {CONF_ZIP_CODE: "invalid_zip"},
-        ),
         ({"status": 500}, {CONF_ZIP_CODE: ZIP}, {"base": "cannot_connect"}),
         ({"json": {"err": True}}, {CONF_ZIP_CODE: ZIP}, {"base": "unknown"}),
         (
@@ -150,6 +149,56 @@ async def test_user_flow_errors(
         result["flow_id"], {CONF_ZIP_CODE: ZIP}
     )
     assert result["type"] is FlowResultType.CREATE_ENTRY
+
+
+UNKNOWN_ZIP = "00000"
+
+
+def _mock_no_forecast(
+    aioclient_mock: AiohttpClientMocker, reference: dict[str, Any]
+) -> None:
+    """No forecast for UNKNOWN_ZIP; ``reference`` answers for REFERENCE_ZIP."""
+    aioclient_mock.post(TOKEN_URL, json=token_answer())
+    aioclient_mock.get(
+        PREDICTION_URL,
+        params={"zip": UNKNOWN_ZIP},
+        json=load_fixture("unknown_zip.json"),
+    )
+    aioclient_mock.get(PREDICTION_URL, params={"zip": REFERENCE_ZIP}, **reference)
+
+
+NO_FORECAST_CASES = [
+    ({"json": load_fixture("prediction_10117.json")}, "invalid_zip"),
+    ({"json": load_fixture("forecast_unavailable.json")}, "forecast_unavailable"),
+    ({"status": 500}, "cannot_connect"),
+    ({"json": {"err": True}}, "unknown"),
+]
+
+
+@pytest.mark.usefixtures("frozen")
+@pytest.mark.parametrize(("reference", "error"), NO_FORECAST_CASES)
+async def test_user_flow_no_forecast(
+    hass: HomeAssistant,
+    aioclient_mock: AiohttpClientMocker,
+    reference: dict[str, Any],
+    error: str,
+) -> None:
+    """Without a forecast, a zip code known to exist tells the causes apart.
+
+    The API answers an unknown zip code and an outage the same way.
+    """
+    _mock_no_forecast(aioclient_mock, reference)
+
+    result = await _submit(hass, {CONF_ZIP_CODE: UNKNOWN_ZIP})
+
+    assert result["type"] is FlowResultType.FORM
+    key = CONF_ZIP_CODE if error == "invalid_zip" else "base"
+    assert result["errors"] == {key: error}
+    calls = prediction_calls(aioclient_mock)
+    assert [url.query["zip"] for url in calls] == [UNKNOWN_ZIP, REFERENCE_ZIP]
+    # One free token serves both requests (frozen: the token is still valid).
+    assert {url.query["token"] for url in calls} == {FREE_TOKEN}
+    assert sum(str(call[1]) == TOKEN_URL for call in aioclient_mock.mock_calls) == 1
 
 
 async def test_user_flow_already_configured(
@@ -225,3 +274,30 @@ async def test_options_invalid_token(
     assert result["type"] is FlowResultType.FORM
     assert result["errors"] == {CONF_TOKEN: "invalid_token"}
     assert mock_config_entry.options == {}
+
+
+@pytest.mark.parametrize(("reference", "error"), NO_FORECAST_CASES)
+async def test_options_no_forecast(
+    hass: HomeAssistant,
+    aioclient_mock: AiohttpClientMocker,
+    reference: dict[str, Any],
+    error: str,
+) -> None:
+    """The options form has no zip code field, so all errors show on top."""
+    _mock_no_forecast(aioclient_mock, reference)
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        title=UNKNOWN_ZIP,
+        unique_id=UNKNOWN_ZIP,
+        data={CONF_ZIP_CODE: UNKNOWN_ZIP, CONF_CITY: UNKNOWN_ZIP},
+    )
+    entry.add_to_hass(hass)
+    result = await hass.config_entries.options.async_init(entry.entry_id)
+
+    result = await hass.config_entries.options.async_configure(
+        result["flow_id"], {CONF_TOKEN: OWN_TOKEN}
+    )
+
+    assert result["type"] is FlowResultType.FORM
+    assert result["errors"] == {"base": error}
+    assert entry.options == {}

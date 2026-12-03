@@ -244,6 +244,13 @@ do not show up there. Use them in your own cards and automations.
 
 - **"The API has no forecast for this zip code":** the zip code is unknown to
   the API. Only German zip codes work.
+- **"The GrünstromIndex API has no forecast for any zip code at the
+  moment":** the API answers, but has no forecast at all. This is an outage
+  at STROMDAO; try again later.
+- **Log warning "Update failed, keeping the previous forecast: The API sent
+  no forecast (gsi_forecast_unavailable)":** the same outage, after setup.
+  The entities keep the last forecast while it covers the current hour. The
+  log says "Updates work again" once the API has a forecast again.
 - **Entities unavailable:** the API could not be reached for longer than the
   stored forecast lasts. Check the log for `gruenstromindex`.
 - **Entities unavailable right after setting up, until the full hour:** the

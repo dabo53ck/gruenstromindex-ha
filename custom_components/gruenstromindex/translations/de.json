@@ -17,6 +17,7 @@
     "error": {
       "invalid_zip_format": "Bitte eine fünfstellige deutsche Postleitzahl eingeben.",
       "invalid_zip": "Die API hat für diese Postleitzahl keine Prognose.",
+      "forecast_unavailable": "Die GrünstromIndex-API liefert gerade für keine Postleitzahl eine Prognose. Bitte später erneut versuchen.",
       "invalid_token": "Die API hat diesen Token nicht akzeptiert.",
       "cannot_connect": "Die GrünstromIndex-API ist nicht erreichbar. Bitte später erneut versuchen.",
       "unknown": "Unerwartete Antwort der API, siehe Protokoll."
@@ -39,6 +40,8 @@
     },
     "error": {
       "invalid_token": "Die API hat diesen Token nicht akzeptiert.",
+      "invalid_zip": "Die API hat für diese Postleitzahl keine Prognose.",
+      "forecast_unavailable": "Die GrünstromIndex-API liefert gerade für keine Postleitzahl eine Prognose. Bitte später erneut versuchen.",
       "cannot_connect": "Die GrünstromIndex-API ist nicht erreichbar. Bitte später erneut versuchen.",
       "unknown": "Unerwartete Antwort der API, siehe Protokoll."
     }

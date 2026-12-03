@@ -19,7 +19,14 @@ from homeassistant.helpers.selector import (
     TextSelectorType,
 )
 
-from .api import GsiClient, GsiConnectionError, GsiError, GsiInvalidZipError, Prediction
+from .api import (
+    REFERENCE_ZIP,
+    GsiClient,
+    GsiConnectionError,
+    GsiError,
+    GsiNoForecastError,
+    Prediction,
+)
 from .const import CONF_CITY, CONF_TOKEN, CONF_ZIP_CODE, DOMAIN
 from .coordinator import AutoToken, GsiConfigEntry, async_fetch_prediction
 
@@ -40,12 +47,19 @@ async def _async_test(
 ) -> tuple[Prediction | None, dict[str, str]]:
     """Fetch the forecast once; return it or the form errors."""
     client = GsiClient(async_get_clientsession(hass))
+    auto_token = AutoToken(client)
     try:
-        prediction = await async_fetch_prediction(
-            client, AutoToken(client), zip_code, own_token
-        )
-    except GsiInvalidZipError:
-        return None, {CONF_ZIP_CODE: "invalid_zip"}
+        try:
+            prediction = await async_fetch_prediction(
+                client, auto_token, zip_code, own_token
+            )
+        except GsiNoForecastError:
+            # Unknown zip code or outage: the API answers both the same way.
+            # A forecast for a zip code known to exist means the former.
+            await async_fetch_prediction(client, auto_token, REFERENCE_ZIP, own_token)
+            return None, {CONF_ZIP_CODE: "invalid_zip"}
+    except GsiNoForecastError:
+        return None, {"base": "forecast_unavailable"}
     except GsiConnectionError:
         return None, {"base": "cannot_connect"}
     except GsiError:
@@ -124,6 +138,9 @@ class GsiOptionsFlow(OptionsFlowWithReload):
             _, errors = await _async_test(
                 self.hass, self.config_entry.data[CONF_ZIP_CODE], token
             )
+            if CONF_ZIP_CODE in errors:
+                # This form has no zip code field to show the error at.
+                errors = {"base": errors[CONF_ZIP_CODE]}
             if not errors:
                 return self.async_create_entry(data={CONF_TOKEN: token})
         return self.async_show_form(
