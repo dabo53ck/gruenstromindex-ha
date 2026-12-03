@@ -208,6 +208,30 @@ async def test_failed_update_keeps_forecast(
     assert "Updates work again" in caplog.text
 
 
+async def test_outage_names_the_reason(
+    hass: HomeAssistant,
+    frozen: FrozenDateTimeFactory,
+    mock_api: AiohttpClientMocker,
+    mock_config_entry: MockConfigEntry,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    """An answer without forecast is logged with the API's reason.
+
+    The zip code worked when it was set up, so this is not about the zip code.
+    """
+    await setup_entry(hass, mock_config_entry)
+
+    mock_api.clear_requests()
+    mock_api.get(PREDICTION_URL, json=load_fixture("forecast_unavailable.json"))
+    await _next_update(hass, frozen)
+
+    assert mock_config_entry.runtime_data.coordinator.using_previous_forecast
+    assert (
+        "keeping the previous forecast: The API sent no forecast "
+        "(gsi_forecast_unavailable)"
+    ) in caplog.text
+
+
 async def test_failed_update_without_usable_forecast(
     hass: HomeAssistant,
     frozen: FrozenDateTimeFactory,

@@ -17,6 +17,7 @@
     "error": {
       "invalid_zip_format": "Enter a five-digit German zip code.",
       "invalid_zip": "The API has no forecast for this zip code.",
+      "forecast_unavailable": "The GrünstromIndex API has no forecast for any zip code at the moment. Try again later.",
       "invalid_token": "The API did not accept this token.",
       "cannot_connect": "Could not reach the GrünstromIndex API. Try again later.",
       "unknown": "Unexpected answer from the API, see the log."
@@ -39,6 +40,8 @@
     },
     "error": {
       "invalid_token": "The API did not accept this token.",
+      "invalid_zip": "The API has no forecast for this zip code.",
+      "forecast_unavailable": "The GrünstromIndex API has no forecast for any zip code at the moment. Try again later.",
       "cannot_connect": "Could not reach the GrünstromIndex API. Try again later.",
       "unknown": "Unexpected answer from the API, see the log."
     }

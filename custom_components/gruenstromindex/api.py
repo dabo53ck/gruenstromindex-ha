@@ -27,6 +27,9 @@ import aiohttp
 PREDICTION_URL = "https://api.corrently.io/v2.0/gsi/prediction"
 TOKEN_URL = "https://console.corrently.io/v2.0/auth/requestToken"
 DEFAULT_TIMEOUT = 20
+# Berlin-Mitte, the example zip code of the API documentation. Used to tell
+# an unknown zip code from an outage, which the API answers the same way.
+REFERENCE_ZIP = "10117"
 
 # provisioning.source when the API accepted the token.
 _TOKEN_ACCEPTED_SOURCE = "TokenVerification"
@@ -40,8 +43,18 @@ class GsiConnectionError(GsiError):
     """API unreachable, timed out or answered with an HTTP error."""
 
 
-class GsiInvalidZipError(GsiError):
-    """The API has no forecast for this zip code (unknown or not German)."""
+class GsiNoForecastError(GsiError):
+    """The API sent no forecast.
+
+    It answers an unknown zip code and an outage of its forecast the same
+    way ("degraded", reason "gsi_forecast_unavailable", no location), so
+    only a request for a zip code known to exist can tell them apart.
+    """
+
+    def __init__(self, reason: str | None) -> None:
+        """Keep the reason the API gave, if any."""
+        self.reason = reason
+        super().__init__(f"The API sent no forecast ({reason or 'no reason given'})")
 
 
 class GsiResponseError(GsiError):
@@ -146,8 +159,8 @@ def _parse_hour(item: Any) -> HourForecast:
 def parse_prediction(zip_code: str, data: Any, *, token_sent: bool) -> Prediction:
     """Turn the JSON answer of the prediction endpoint into a Prediction.
 
-    Raises ``GsiInvalidZipError`` when the API has no forecast for the zip
-    code and ``GsiResponseError`` when the answer has an unexpected shape.
+    Raises ``GsiNoForecastError`` when the answer has no forecast and
+    ``GsiResponseError`` when it has an unexpected shape.
     """
     if not isinstance(data, Mapping):
         raise GsiResponseError("Answer is not an object")
@@ -156,15 +169,11 @@ def parse_prediction(zip_code: str, data: Any, *, token_sent: bool) -> Predictio
     forecast = data.get("forecast")
     if not isinstance(forecast, list):
         raise GsiResponseError("Answer has no forecast")
+    if not forecast:
+        reason = data.get("reason")
+        raise GsiNoForecastError(reason if isinstance(reason, str) and reason else None)
     location = data.get("location")
     city = location.get("city") if isinstance(location, Mapping) else None
-    if not forecast:
-        # Unknown zip codes come back "degraded" with an empty location.
-        if data.get("degraded") and not city:
-            raise GsiInvalidZipError("No forecast for this zip code")
-        raise GsiResponseError(
-            f"Empty forecast ({data.get('reason') or 'no reason given'})"
-        )
     hours = tuple(sorted((_parse_hour(item) for item in forecast), key=_start))
     provisioning = data.get("provisioning")
     source = provisioning.get("source") if isinstance(provisioning, Mapping) else None

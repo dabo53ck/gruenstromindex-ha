@@ -39,3 +39,10 @@ follows SemVer, including pre-release identifiers such as `0.1.0-rc.1`.
 - HACS: shown for Germany (`country: DE`); manifest with the category
   `energy` and connectivity `cloud`.
 - English and German translations.
+
+### Fixed
+
+- **An outage of the API no longer looks like an unknown zip code.** The API
+  answers both the same way. Setup now checks a zip code known to exist and
+  then says that the API has no forecast at the moment; the log names the
+  reason the API gives.
