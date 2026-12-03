@@ -1,7 +1,10 @@
+# Python
 __pycache__/
 *.py[cod]
+*.egg-info/
 .venv/
 venv/
+# Extra virtual environments for other Home Assistant versions (docs/testing.md)
 venv-*/
 .pytest_cache/
 .mypy_cache/
@@ -9,9 +12,15 @@ venv-*/
 .coverage
 coverage.xml
 htmlcov/
-*.egg-info/
+# Written by Home Assistant's test package (sample blueprints) since 2026.11
+tests/testing_config/
+
+# Editors and OS
+.idea/
+.vscode/
 .DS_Store
+
 # Local working notes, never committed
-.claude/
 CLAUDE.md
 CLAUDE.local.md
+.claude/

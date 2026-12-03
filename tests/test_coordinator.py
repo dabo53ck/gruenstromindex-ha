@@ -12,11 +12,6 @@ from freezegun.api import FrozenDateTimeFactory
 from homeassistant.const import STATE_UNAVAILABLE, EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
-from pytest_homeassistant_custom_component.common import (
-    MockConfigEntry,
-    async_fire_time_changed,
-)
-from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
 
 from custom_components.gruenstromindex.api import (
     PREDICTION_URL,
@@ -41,6 +36,7 @@ from .conftest import (
     setup_entry,
     token_answer,
 )
+from .ha_testing import AiohttpClientMocker, MockConfigEntry, async_fire_time_changed
 
 
 def _token_calls(aioclient_mock: AiohttpClientMocker) -> int:

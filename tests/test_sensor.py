@@ -16,12 +16,6 @@ from homeassistant.const import (
 )
 from homeassistant.core import HomeAssistant
 from homeassistant.setup import async_setup_component
-from pytest_homeassistant_custom_component.common import (
-    MockConfigEntry,
-    async_fire_time_changed,
-    async_mock_service,
-)
-from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
 
 from custom_components.gruenstromindex.api import PREDICTION_URL, TOKEN_URL
 from custom_components.gruenstromindex.const import ATTRIBUTION
@@ -34,6 +28,12 @@ from .conftest import (
     load_fixture,
     setup_entry,
     token_answer,
+)
+from .ha_testing import (
+    AiohttpClientMocker,
+    MockConfigEntry,
+    async_fire_time_changed,
+    async_mock_service,
 )
 
 pytestmark = pytest.mark.usefixtures("berlin_time")

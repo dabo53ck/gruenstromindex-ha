@@ -7,12 +7,6 @@ from datetime import timedelta
 
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import HomeAssistant
-from pytest_homeassistant_custom_component.common import MockConfigEntry
-from pytest_homeassistant_custom_component.components.diagnostics import (
-    get_diagnostics_for_config_entry,
-)
-from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
-from pytest_homeassistant_custom_component.typing import ClientSessionGenerator
 
 from custom_components.gruenstromindex.const import CONF_TOKEN
 from custom_components.gruenstromindex.diagnostics import (
@@ -20,6 +14,12 @@ from custom_components.gruenstromindex.diagnostics import (
 )
 
 from .conftest import CITY, FREE_TOKEN, NOW, OWN_TOKEN, ZIP, setup_entry
+from .ha_testing import (
+    AiohttpClientMocker,
+    ClientSessionGenerator,
+    MockConfigEntry,
+    get_diagnostics_for_config_entry,
+)
 
 
 async def test_diagnostics_redacts_location_and_token(

@@ -12,11 +12,11 @@ import pytest
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
-from pytest_homeassistant_custom_component.common import MockConfigEntry
-from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
 
 from custom_components.gruenstromindex.api import PREDICTION_URL, TOKEN_URL
 from custom_components.gruenstromindex.const import CONF_CITY, CONF_ZIP_CODE, DOMAIN
+
+from .ha_testing import AiohttpClientMocker, MockConfigEntry
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
