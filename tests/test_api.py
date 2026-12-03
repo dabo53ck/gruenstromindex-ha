@@ -9,7 +9,6 @@ import aiohttp
 import pytest
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
-from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
 
 from custom_components.gruenstromindex.api import (
     PREDICTION_URL,
@@ -29,6 +28,7 @@ from .conftest import (
     load_fixture,
     token_answer,
 )
+from .ha_testing import AiohttpClientMocker
 
 
 def _hour(**changes: Any) -> dict[str, Any]:

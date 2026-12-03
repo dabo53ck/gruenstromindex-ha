@@ -20,14 +20,14 @@ from homeassistant.const import (
     STATE_UNKNOWN,
 )
 from homeassistant.core import HomeAssistant, State
-from pytest_homeassistant_custom_component.common import (
+
+from .conftest import NOW, entity_id, fixture_hour_at, setup_entry
+from .ha_testing import (
+    AiohttpClientMocker,
     MockConfigEntry,
     async_fire_time_changed,
     mock_restore_cache_with_extra_data,
 )
-from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
-
-from .conftest import NOW, entity_id, fixture_hour_at, setup_entry
 
 
 async def test_green_now_follows_threshold(

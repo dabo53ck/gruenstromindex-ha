@@ -1,17 +1,17 @@
 name: Bug report
 description: Something is not working as expected
-labels: ["bug"]
+labels: ["bug", "needs triage"]
 body:
   - type: dropdown
     id: area
     attributes:
       label: Which part is affected?
       options:
-        - Setup and options (zip code, token)
-        - Sensors (index, CO₂, solar sub-index, greenest hours)
-        - Binary sensor "Green now" and its threshold
-        - Forecast attribute
-        - Diagnostics
+        - Setup (zip code, token, options)
+        - Sensors (index, CO₂, solar sub-index, greenest hours, forecast changed)
+        - Binary sensors (Green now, Greenest now, green threshold)
+        - Forecast (forecast attribute, hourly updates, stale data)
+        - Diagnostics (the diagnostics download)
         - Documentation
         - Not sure
     validations:
@@ -45,7 +45,7 @@ body:
     id: integration_version
     attributes:
       label: Integration version
-      description: Shown in HACS, or `version` in `custom_components/gruenstromindex/manifest.json`.
+      description: Shown in the Marketplace (HACS), or `version` in `custom_components/gruenstromindex/manifest.json`.
     validations:
       required: true
   - type: textarea

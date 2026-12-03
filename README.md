@@ -1,16 +1,17 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="custom_components/gruenstromindex/brand/dark_logo.png">
-    <img src="custom_components/gruenstromindex/brand/logo.png" alt="GrünstromIndex-HA" height="96">
+    <img src="custom_components/gruenstromindex/brand/logo.png" alt="GrünstromIndex for Home Assistant" height="96">
   </picture>
 </p>
 
-# GrünstromIndex-HA
+# GrünstromIndex for Home Assistant
 
 [![Release](https://img.shields.io/github/v/release/dabo53ck/gruenstromindex-ha?include_prereleases&label=release)](https://github.com/dabo53ck/gruenstromindex-ha/releases)
-[![HACS](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories/)
+[![Marketplace (HACS)](https://img.shields.io/badge/Marketplace%20%28HACS%29-Custom-orange.svg)](https://www.home-assistant.io/integrations/marketplace/)
 [![Validate](https://github.com/dabo53ck/gruenstromindex-ha/actions/workflows/validate.yml/badge.svg)](https://github.com/dabo53ck/gruenstromindex-ha/actions/workflows/validate.yml)
 [![Tests](https://github.com/dabo53ck/gruenstromindex-ha/actions/workflows/tests.yml/badge.svg)](https://github.com/dabo53ck/gruenstromindex-ha/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 An unofficial Home Assistant integration for the
 [GrünstromIndex](https://corrently.io/books/grunstromindex) (green power index)
@@ -37,29 +38,39 @@ No account is needed: the integration fetches a free API token by itself.
 
 ## Installation
 
-The integration is not in the HACS default store yet. Add it as a custom
-repository:
+### Marketplace (HACS), recommended
 
-1. In HACS, open the three-dot menu, then **Custom repositories**.
-2. Enter `https://github.com/dabo53ck/gruenstromindex-ha`, type
-   **Integration**, and click **Add**.
-3. Search for **GrünstromIndex** in HACS, install it, then restart
-   Home Assistant.
+[![Open in the Marketplace (HACS)](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=dabo53ck&repository=gruenstromindex-ha&category=integration)
 
-Manual installation: copy `custom_components/gruenstromindex` into the
-`custom_components` folder of your Home Assistant configuration and restart.
+1. Open the link above, or go to **Settings → Marketplace** and search for **GrünstromIndex**.
+2. Select **Install**. If Home Assistant asks for a restart, restart it, then
+   continue with [Setup](#setup).
+
+If the search finds nothing, select **Add from link** in the upper-right
+corner of **Settings → Marketplace** and enter `dabo53ck/gruenstromindex-ha`.
+
+On Home Assistant before 2026.11, the link opens the older Marketplace (HACS)
+from the sidebar: select **Download**, then restart Home Assistant.
+
+### Manual
+
+1. Copy `custom_components/gruenstromindex` into `/config/custom_components/`.
+2. Restart Home Assistant.
 
 ## Setup
 
-**Settings → Devices & services → Add integration → GrünstromIndex**, then
-enter a five-digit German zip code. The integration fetches the forecast once
-to check it and names the entry after the city, for example *Berlin (10117)*.
-Each zip code is its own entry; add more for other places.
+[![Add integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=gruenstromindex)
 
-**Own API token (optional):** leave the field empty. Only if you have a token
-from [console.corrently.io](https://console.corrently.io/), for example one
-with a higher rate limit, enter it here, or later under **Configure**. Clear
-the field to go back to the free token.
+1. **Settings → Devices & services → Add integration → GrünstromIndex**.
+2. Enter a five-digit German zip code. The integration fetches the forecast
+   once to check it and names the entry after the city, for example
+   *Berlin (10117)*.
+3. Leave **Own API token (optional)** empty. Only if you have a token from
+   [console.corrently.io](https://console.corrently.io/), for example one
+   with a higher rate limit, enter it here, or later under **Configure**.
+   Clear the field to go back to the free token.
+
+Each zip code is its own entry; add more for other places.
 
 ## Entities
 
@@ -68,15 +79,15 @@ these entities:
 
 | Entity | Type | What it shows |
 | --- | --- | --- |
-| **Index** | sensor | GrünstromIndex of the current hour, 0–100. Higher means more local renewable power. Has the forecast as an attribute, see below. |
+| **Index** | sensor | GrünstromIndex of the current hour, 0-100. Higher means more local renewable power. Has the forecast as an attribute, see below. |
 | **CO₂ green power** | sensor | Grams CO₂ per kWh for green power in the current hour (`gCO2eq/kWh`). |
 | **CO₂ standard mix** | sensor | Grams CO₂ per kWh for the standard power mix. The API leaves this value out at times; the sensor is *unknown* then. |
-| **Solar sub-index** | sensor | Sub-index for solar power alone, 0–100. |
+| **Solar sub-index** | sensor | Sub-index for solar power alone, 0-100. |
 | **Greenest hour today** | sensor (timestamp) | Start of the coming hour with the highest index until midnight. *Unknown* in the last hour of the day. Attributes: `gsi`, `end`, `same_index_hours`, `same_index_until` (see below). |
 | **Greenest hour next 24 h** | sensor (timestamp) | The same for the next 24 full hours. |
 | **Green now** | binary sensor | On while the index of the current hour is at least the threshold. Attributes: `gsi`, `threshold`. |
 | **Greenest now** | binary sensor | On while no hour of the next 24 full hours has a higher index than the current one: starting now is as green as waiting. *Unknown* in the last hour of the forecast. Attributes: `gsi`, `best_gsi_24h`. |
-| **Green threshold** | number (setting) | Threshold for *Green now*, 0–100, default 50. Kept across restarts. |
+| **Green threshold** | number (setting) | Threshold for *Green now*, 0-100, default 50. Kept across restarts. |
 | **Forecast changed** | sensor (timestamp, diagnostic) | When a fetch last brought other forecast values, see below. Attribute: `forecast_end`, the end of the forecast. |
 
 The greenest-hour sensors only count hours that have not started yet, so
@@ -223,11 +234,8 @@ The CO₂ card of the Home Assistant energy dashboard only works with the
 integration. This integration does not pretend to be it, so its CO₂ sensors
 do not show up there. Use them in your own cards and automations.
 
-## Data, license and fair use
+## Fair use, token and stored data
 
-- **Data:** GrünstromIndex by [STROMDAO GmbH](https://corrently.io/), licensed
-  [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
-  Non-commercial use only. Every entity carries this attribution.
 - **Fair use:** one request per hour and zip code, as asked in STROMDAO's
   [fair use policy](https://corrently.io/books/stromdao-gmbh/page/fair-use-policy).
 - **Token:** use without a token is marked as deprecated by the API. The
@@ -236,9 +244,9 @@ do not show up there. Use them in your own cards and automations.
   parameter, because the API ignores it in a header. The free token is kept
   in memory only; no token is ever written to the log or to `.storage`.
 - **Stored data:** the last forecast (zip code, city, the hourly values and
-  when they last changed) is kept in `.storage/gruenstromindex.<entry id>` and deleted with the
-  entry.
-- **Code:** MIT license, see [LICENSE](LICENSE).
+  when they last changed) is kept in `.storage/gruenstromindex.<entry id>`
+  and deleted with the entry.
+- **Data licence:** see [License](#license).
 
 ## Troubleshooting
 
@@ -262,15 +270,22 @@ do not show up there. Use them in your own cards and automations.
   as soon as the API has them.
 - **Log warning about the token:** the API did not accept your own token and
   answered anonymously. Check it, or clear it under **Configure**.
-- **Diagnostics:** three-dot menu of the entry, **Download diagnostics**. Zip
-  code, city and tokens are removed. Log lines name the entry by its ID, not
-  by the zip code, so a log can be shared as it is.
+- **Diagnostics:** the integration entry offers **Download diagnostics**.
+  Zip code, city and tokens are removed from the file.
+- **Debug logging:** enable it on the integration entry, or add
+  `custom_components.gruenstromindex: debug` under `logger:` → `logs:` in
+  `configuration.yaml`. The log shows each fetch, the token handling and
+  the stored forecast. It names the entry by its ID, not by the zip code,
+  and never contains a token, so it can be shared as it is.
 
 ## Removal
 
-**Settings → Devices & services → GrünstromIndex**, three-dot menu of the
-entry, **Delete**. This also deletes its stored forecast. Then uninstall it
-in HACS, or delete the folder `custom_components/gruenstromindex`.
+1. **Settings → Devices & services → GrünstromIndex** → three-dot menu of the
+   entry → **Delete**. This also deletes its stored forecast.
+2. Optional: **Settings → Marketplace** → **GrünstromIndex** → three-dot menu
+   → **Uninstall**, then restart Home Assistant. After a manual installation,
+   delete the folder `custom_components/gruenstromindex` instead.
+3. Nothing else to clean up: the free token expires after seven days.
 
 ## Kurzfassung auf Deutsch
 
@@ -279,8 +294,12 @@ Inoffizielle Integration für den
 lokaler erneuerbarer Energie an einer deutschen Postleitzahl, stündlich, mit
 Prognose für die nächsten vier bis fünf Tage.
 
-- **Einrichtung:** nur die Postleitzahl. Ein kostenloser API-Token wird
-  automatisch geholt; ein eigener Token ist optional.
+- **Installation:** über den Marketplace (HACS) unter
+  **Einstellungen → Marketplace**. Findet die Suche nichts, die Integration
+  dort über einen Link mit `dabo53ck/gruenstromindex-ha` hinzufügen.
+- **Einrichtung:** **Einstellungen → Geräte & Dienste → Integration
+  hinzufügen → GrünstromIndex**, dann nur die Postleitzahl. Ein kostenloser
+  API-Token wird automatisch geholt; ein eigener Token ist optional.
 - **Entitäten:** Index, CO₂ Ökostrom, CO₂ Standardmix, Solar-Teilindex,
   grünste Stunde heute und in den nächsten 24 h (nur kommende Stunden, der
   Wert liegt immer in der Zukunft), Binärsensor „Gerade grün“ mit
@@ -299,3 +318,11 @@ Prognose für die nächsten vier bis fünf Tage.
   veraltete Daten bei der API hin.
 - **Daten:** STROMDAO GmbH, Lizenz CC BY-NC-SA 4.0, nur nichtkommerzielle
   Nutzung. Kein offizielles Projekt von STROMDAO.
+
+## License
+
+[MIT](LICENSE)
+
+The data: GrünstromIndex by [STROMDAO GmbH](https://corrently.io/), licensed
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+Non-commercial use only. Every entity carries this attribution.

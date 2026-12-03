@@ -9,11 +9,6 @@ from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
-from pytest_homeassistant_custom_component.common import (
-    MockConfigEntry,
-    async_fire_time_changed,
-)
-from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
 
 from custom_components.gruenstromindex.api import PREDICTION_URL, TOKEN_URL
 from custom_components.gruenstromindex.const import DOMAIN
@@ -27,6 +22,7 @@ from .conftest import (
     setup_entry,
     token_answer,
 )
+from .ha_testing import AiohttpClientMocker, MockConfigEntry, async_fire_time_changed
 
 
 async def test_setup_and_unload(

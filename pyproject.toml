@@ -3,11 +3,11 @@ name = "gruenstromindex-ha"
 version = "0.1.0"
 description = "Home Assistant integration for the GrünstromIndex (green power index) by STROMDAO/Corrently."
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.14"
 license = { text = "MIT" }
 
 [tool.ruff]
-target-version = "py313"
+target-version = "py314"
 line-length = 88
 src = ["custom_components"]
 
@@ -24,6 +24,7 @@ ignore = ["RUF012"]
 known-first-party = ["custom_components.gruenstromindex"]
 
 [tool.mypy]
+# Strict from day one; a CI gate (validate.yml), not advisory.
 python_version = "3.14"
 strict = true
 files = ["custom_components/gruenstromindex"]
@@ -32,7 +33,12 @@ warn_unreachable = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
-addopts = "-q --snapshot-dirname=snapshots"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
+# Same folder for syrupy 6.0 (HA 2026.9) and 6.1+, where HA sets it itself.
+# Recommended by Home Assistant's test package: lets Home Assistant set up
+# its httpx alias before respx is imported. Harmless with the old package.
+addopts = "-q --snapshot-dirname=snapshots -p no:respx"
 
 [tool.coverage.run]
 source = ["custom_components/gruenstromindex"]
