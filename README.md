@@ -20,6 +20,14 @@ local renewables, hour by hour, with a forecast for the next four to five
 days. Use it to see when power is green, and to move flexible consumption
 (dishwasher, washing machine, car charging) into the greenest hours.
 
+> [!WARNING]
+> **This project is archived and not maintained.** In checks during November
+> and December 2026, the forecasts of the GrünstromIndex API did not match the
+> actual share of renewable power: the index mostly followed the time of day,
+> and it was often lowest on the windiest days. The integration itself works,
+> but its values are not a reliable guide to green power at the moment. The
+> maintainer may check the data again later and reopen the project.
+
 > [!NOTE]
 > **Not affiliated** with or endorsed by STROMDAO GmbH.
 >
@@ -288,6 +296,11 @@ do not show up there. Use them in your own cards and automations.
 3. Nothing else to clean up: the free token expires after seven days.
 
 ## Kurzfassung auf Deutsch
+
+**Archiviert:** Bei Prüfungen im November und Dezember 2026 passten die
+Prognosen der API nicht zum tatsächlichen Ökostromanteil. Die Integration
+funktioniert, ihre Werte taugen derzeit aber nicht als Hinweis auf grünen
+Strom. Das Projekt wird später vielleicht neu geprüft.
 
 Inoffizielle Integration für den
 [GrünstromIndex](https://corrently.io/books/grunstromindex) von STROMDAO: Anteil
